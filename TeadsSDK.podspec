@@ -1,7 +1,7 @@
 Pod::Spec.new do |s|
 
     s.name                  = "TeadsSDK"
-    s.version               = "6.2.2"
+    s.version               = "6.3.0"
     s.summary               = "Teads' iOS SDK"
     s.module_name           = s.name
     s.description           = <<-DESC
@@ -18,7 +18,8 @@ Pod::Spec.new do |s|
     
     s.requires_arc          = true
     
-    s.frameworks            = 'AdSupport', 'AVFoundation', 'CoreMedia', 'CoreTelephony', 'MediaPlayer', 'SystemConfiguration'
+    s.frameworks            = 'AdSupport', 'AVFoundation', 'CoreMedia', 'CoreTelephony', 'MediaPlayer', 'StoreKit', 'SystemConfiguration'
+    s.weak_frameworks       = 'AdAttributionKit'
 
     s.default_subspec     = 'Core'
 

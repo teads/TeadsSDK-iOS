@@ -5,13 +5,7 @@
 
 import Foundation
 import GoogleMobileAds
-import TeadsSDK
-
-// Mirrors TeadsSDK's internal payload-key contract
-private enum PayloadKey {
-    static let reason = "reason"
-    static let errorCode = "errorCode"
-}
+@_spi(Adapters) import TeadsSDK
 
 enum AdapterEventBridge {
     static func handle(
@@ -29,8 +23,8 @@ enum AdapterEventBridge {
             resolve(.success(()))
 
         case .failed:
-            let reason = data?[PayloadKey.reason] as? String
-            let errorCode = data?[PayloadKey.errorCode] as? AdErrorCode
+            let reason = data?[TeadsAdPlacementEventPayloadKey.reason] as? String
+            let errorCode = data?[TeadsAdPlacementEventPayloadKey.errorCode] as? AdErrorCode
             if let resolve = resolveLoad {
                 resolveLoad = nil
                 resolve(.failure(TeadsAdMobErrorMapper.error(reason: reason, errorCode: errorCode, phase: .load)))

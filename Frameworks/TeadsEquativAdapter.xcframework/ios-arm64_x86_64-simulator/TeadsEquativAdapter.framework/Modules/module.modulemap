@@ -1,0 +1,4 @@
+framework module TeadsEquativAdapter {
+  header "TeadsEquativAdapter-Swift.h"
+  requires objc
+}

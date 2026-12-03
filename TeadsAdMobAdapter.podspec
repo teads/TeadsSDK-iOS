@@ -1,14 +1,14 @@
 Pod::Spec.new do |s|
 
     s.name                      = 'TeadsAdMobAdapter'
-    s.version                   = '6.2.2'
+    s.version                   = '6.3.0'
     s.summary                   = "AdMob Adapter for Teads' iOS SDK"
     s.module_name               = 'TeadsAdMobAdapter'
     s.description               = <<-DESC
                                 Use this adapter to include AdMob as a demand source in your mediation waterfall
                                 DESC
     s.homepage                  = 'https://github.com/teads/TeadsSDK-iOS'
-    s.documentation_url         = 'https://developers.teads.com/docs/iOS-SDK/Mediation/admob_inread'
+    s.documentation_url         = 'https://sdk.teads.com/docs/ios/Mediation/admob'
     s.license                   = { :type => 'Copyright', :text => 'Copyright Teads 2026' }
     s.authors                   = { 'Teads' => 'support-sdk@teads.tv'}
 

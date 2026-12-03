@@ -2843,7 +2843,10 @@
         "name": "TeadsSDK",
         "printedName": "TeadsSDK",
         "declKind": "Import",
-        "moduleName": "TeadsAdMobAdapter"
+        "moduleName": "TeadsAdMobAdapter",
+        "declAttributes": [
+          "SPIAccessControl"
+        ]
       },
       {
         "kind": "Import",
@@ -2870,16 +2873,6 @@
         "moduleName": "TeadsAdMobAdapter",
         "declAttributes": [
           "SPIAccessControl"
-        ]
-      },
-      {
-        "kind": "Import",
-        "name": "Foundation",
-        "printedName": "Foundation",
-        "declKind": "Import",
-        "moduleName": "TeadsAdMobAdapter",
-        "declAttributes": [
-          "RawDocComment"
         ]
       },
       {
@@ -3254,6 +3247,26 @@
         ]
       },
       {
+        "kind": "Import",
+        "name": "Foundation",
+        "printedName": "Foundation",
+        "declKind": "Import",
+        "moduleName": "TeadsAdMobAdapter",
+        "declAttributes": [
+          "RawDocComment"
+        ]
+      },
+      {
+        "kind": "Import",
+        "name": "Foundation",
+        "printedName": "Foundation",
+        "declKind": "Import",
+        "moduleName": "TeadsAdMobAdapter",
+        "declAttributes": [
+          "RawDocComment"
+        ]
+      },
+      {
         "kind": "TypeDecl",
         "name": "TeadsInReadAdView",
         "printedName": "TeadsInReadAdView",
@@ -3509,20 +3522,6 @@
       "offset": 290,
       "length": 9,
       "value": "2"
-    },
-    {
-      "filePath": "\/Users\/runner\/work\/service-inapp-sdk-ios\/service-inapp-sdk-ios\/MediationAdapters\/MediationAdapters\/TeadsAdMobAdapter\/AdapterEventBridge.swift",
-      "kind": "StringLiteral",
-      "offset": 218,
-      "length": 8,
-      "value": "\"reason\""
-    },
-    {
-      "filePath": "\/Users\/runner\/work\/service-inapp-sdk-ios\/service-inapp-sdk-ios\/MediationAdapters\/MediationAdapters\/TeadsAdMobAdapter\/AdapterEventBridge.swift",
-      "kind": "StringLiteral",
-      "offset": 254,
-      "length": 11,
-      "value": "\"errorCode\""
     },
     {
       "filePath": "\/Users\/runner\/work\/service-inapp-sdk-ios\/service-inapp-sdk-ios\/MediationAdapters\/MediationAdapters\/TeadsAdMobAdapter\/TeadsAdMobErrorMapper.swift",

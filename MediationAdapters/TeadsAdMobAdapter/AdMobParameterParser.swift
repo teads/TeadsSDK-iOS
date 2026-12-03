@@ -23,12 +23,6 @@ struct BannerParameters: Decodable {
     let obPubImp: String?
 }
 
-struct InterstitialParameters: Decodable {
-    let articleUrl: URL
-    let widgetId: String
-    let installationKey: String
-}
-
 // MARK: - Parser
 
 /// Decodes any `Decodable` parameters type from either a raw JSON credential string
@@ -38,8 +32,7 @@ enum AdMobParameterParser {
 
     /// Decodes from a JSON string supplied in the server-side credentials field.
     static func parse<T: Decodable>(fromCredentialJSON rawParameter: String) -> T? {
-        guard let data = rawParameter.data(using: .utf8) else { return nil }
-        return try? JSONDecoder().decode(T.self, from: data)
+        ServerParameterParser.parse(fromJSON: rawParameter)
     }
 
     /// Decodes from a dictionary produced by ``TeadsAdapterSettings.toDictionary()``.

@@ -1,0 +1,66 @@
+// swift-interface-format-version: 1.0
+// swift-compiler-version: Apple Swift version 6.2.3 effective-5.10 (swiftlang-6.2.3.3.21 clang-1700.6.3.2)
+// swift-module-flags: -target arm64-apple-ios14.0-simulator -enable-objc-interop -enable-library-evolution -swift-version 5 -enforce-exclusivity=checked -O -enable-experimental-feature DebugDescriptionMacro -enable-bare-slash-regex -module-name TeadsEquativAdapter
+// swift-module-flags-ignorable: -no-verify-emitted-module-interface -formal-cxx-interoperability-mode=off -interface-compiler-version 6.2.3
+import Foundation
+import SASDisplayKit
+import Swift
+import TeadsSDK
+import UIKit
+import _Concurrency
+import _StringProcessing
+import _SwiftConcurrencyShims
+@_inheritsConvenienceInitializers @objc(TeadsEquativInterstitialAdapter) final public class TeadsEquativInterstitialAdapter : ObjectiveC.NSObject, SASDisplayKit.SASMediationInterstitialAdapter {
+  @objc weak final public var delegate: (any SASDisplayKit.SASMediationInterstitialAdapterDelegate)?
+  @objc final public let sdkName: Swift.String
+  @objc final public let sdkVersion: Swift.String
+  @objc final public let adapterVersion: Swift.String
+  #if compiler(>=5.3) && $NonescapableTypes
+  @objc final public func loadAd(withServerSideParameters serverSideParameters: Swift.String, clientSideParameters _: [Swift.String : Any]?)
+  #endif
+  @objc final public func show(withModalParentViewController modalParentViewController: UIKit.UIViewController)
+  @objc override dynamic public init()
+  @objc deinit
+}
+extension TeadsEquativAdapter.TeadsEquativInterstitialAdapter : TeadsSDK.TeadsFullScreenEventsDelegate {
+  #if compiler(>=5.3) && $NonescapableTypes
+  @objc final public func adPlacement(_ emittingPlacement: (any TeadsSDK.TeadsAdPlacementIdentifiable)?, didEmitEvent event: TeadsSDK.TeadsAdPlacementEventName, data: [Swift.String : Any]?)
+  #endif
+  #if compiler(>=5.3) && $NonescapableTypes
+  @objc final public func fullScreenPlacement(_ emittingPlacement: (any TeadsSDK.TeadsAdPlacementIdentifiable)?, didEmitEvent event: TeadsSDK.TeadsFullScreenEventName, data _: [Swift.String : Any]?)
+  #endif
+}
+public enum Helper {
+  public static func bannerSize(for width: CoreFoundation.CGFloat) -> CoreFoundation.CGSize
+}
+@available(*, deprecated, renamed: "TeadsAdapterSettings", message: "Only relevant when using TeadsAdMobAdapter, TeadsAppLovinAdapter, TeadsSmartAdapter")
+public typealias TeadsAdSettings = TeadsSDK.TeadsAdapterSettings
+public enum TeadsAdapterErrorCode : Swift.Int {
+  case pidNotFound
+  case serverParameterError
+  case loadError
+  #if compiler(>=5.3) && $NonescapableTypes
+  public init?(rawValue: Swift.Int)
+  #endif
+  public typealias RawValue = Swift.Int
+  public var rawValue: Swift.Int {
+    get
+  }
+}
+extension TeadsEquativAdapter.TeadsAdapterErrorCode : Foundation.CustomNSError {
+  public static var errorDomain: Swift.String {
+    get
+  }
+  public var errorCode: Swift.Int {
+    get
+  }
+  public var errorUserInfo: [Swift.String : Any] {
+    get
+  }
+}
+extension TeadsSDK.TeadsInReadAdView {
+  @_Concurrency.MainActor @preconcurrency final public func updateHeight(with adRatio: TeadsSDK.TeadsAdRatio)
+}
+extension TeadsEquativAdapter.TeadsAdapterErrorCode : Swift.Equatable {}
+extension TeadsEquativAdapter.TeadsAdapterErrorCode : Swift.Hashable {}
+extension TeadsEquativAdapter.TeadsAdapterErrorCode : Swift.RawRepresentable {}

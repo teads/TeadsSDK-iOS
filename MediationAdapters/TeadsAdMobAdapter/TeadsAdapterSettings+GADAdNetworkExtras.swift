@@ -41,4 +41,4 @@ import TeadsSDK
     }
 }
 
-extension TeadsAdapterSettings: AdNetworkExtras {}
+extension TeadsAdapterSettings: @retroactive AdNetworkExtras {}

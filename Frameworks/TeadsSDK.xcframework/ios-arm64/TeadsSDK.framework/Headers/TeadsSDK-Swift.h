@@ -641,7 +641,7 @@ SWIFT_CLASS_PROPERTY(@property (nonatomic, class, strong) WrapperFrameworkInfo *
 ///
 /// returns:
 /// TeadsInReadAdPlacement instance, this instance must be owned/retained
-+ (id <TeadsInReadAdPlacement> _Nullable)createInReadPlacementWithPid:(NSInteger)pid settings:(TeadsAdPlacementSettings * _Nonnull)settings delegate:(id <TeadsInReadAdPlacementDelegate> _Nullable)delegate SWIFT_DEPRECATED_MSG("This legacy placement API will be removed in the next major version. Please migrate to the new CombinedSDK using Teads.createPlacement<TeadsAdPlacementMedia>(with:delegate:). For migration guidance, visit https://developers.teads.com/");
++ (id <TeadsInReadAdPlacement> _Nullable)createInReadPlacementWithPid:(NSInteger)pid settings:(TeadsAdPlacementSettings * _Nonnull)settings delegate:(id <TeadsInReadAdPlacementDelegate> _Nullable)delegate SWIFT_DEPRECATED_MSG("\n    This legacy placement API will be removed in the next major version. Please migrate to the new CombinedSDK     using Teads.createPlacement<TeadsAdPlacementMedia>(with:delegate:). For migration guidance, visit     https://developers.teads.com/\n    ");
 /// Create an  inRead ad placement to request load Prebid ad response
 /// important:
 /// You must own/retain <code>TeadsInReadAdPlacement</code> instance, otherwise ads could not be delivered properly: you can free placement instance on       <code>TeadsInReadAdPlacementDelegate/didReceiveAd(ad:adRatio:)</code> or  <code>TeadsAdPlacementDelegate/didFailToReceiveAd(reason:)</code>
@@ -655,6 +655,10 @@ SWIFT_CLASS_PROPERTY(@property (nonatomic, class, strong) WrapperFrameworkInfo *
 /// returns:
 /// TeadsInReadAdPlacement instance, this instance must be owned/retained
 + (id <TeadsPrebidAdPlacement> _Nullable)createPrebidPlacementWithSettings:(TeadsAdPlacementSettings * _Nonnull)settings delegate:(id <TeadsInReadAdPlacementDelegate> _Nullable)delegate;
+/// Dismisses the StoreKit overlay, if this SDK has one showing. Call on
+/// <code>onDisappear</code>/<code>viewWillDisappear</code> - it outlives navigation otherwise. Scene-scoped: if our
+/// tracked state is stale, this can still dismiss an overlay presented outside this SDK.
++ (void)dismissStoreOverlay;
 - (nonnull instancetype)init OBJC_DESIGNATED_INITIALIZER;
 @end
 
@@ -663,6 +667,8 @@ SWIFT_CLASS_PROPERTY(@property (nonatomic, class, strong) WrapperFrameworkInfo *
 /// <em>Teads Crash Monitoring</em> is a tool we use to monitor crashes that may occur ONLY IN OUR SDK.
 /// This tool is really helpful for us and it aims to improve our product  continuously.
 /// You can disable the  crash monitoring feature by adding <code>disableCrashMonitoring()</code> in the TeadsAdPlacementSettings.
+/// note:
+/// Starts background Preflight remote configuration resolution via <code>preflight.outbrain.com</code>, cached in <code>UserDefaults(suiteName: "tv.teads.preflight")</code>. Placement initializers trigger a lazy fallback resolution if not yet resolved.
 /// note:
 /// TeadsSDK does not disturb any third party crash handler/reporter such as Crashlytics
 /// note:
@@ -759,7 +765,7 @@ SWIFT_CLASS("_TtC8TeadsSDK29TeadsAdOpportunityTrackerView")
 - (void)removeFromSuperview;
 @end
 
-SWIFT_PROTOCOL("_TtP8TeadsSDK16TeadsAdPlacement_") SWIFT_DEPRECATED_MSG("This legacy placement protocol will be removed in the next major version. Please migrate to the new CombinedSDK using TeadsAdPlacementProtocol. For migration guidance, visit https://developers.teads.com/")
+SWIFT_PROTOCOL("_TtP8TeadsSDK16TeadsAdPlacement_") SWIFT_DEPRECATED_MSG("\nThis legacy placement protocol will be removed in the next major version. Please migrate to the new CombinedSDK using TeadsAdPlacementProtocol. For migration guidance, visit https://developers.teads.com/\n")
 @protocol TeadsAdPlacement
 /// Your Teads placement identifier for <em>inRead</em> or <em>native</em> ads
 /// note:
@@ -775,7 +781,7 @@ SWIFT_CLASS("_TtC8TeadsSDK22TeadsAdPlacementBanner")
 /// Creates a banner placement with a bid floor price.
 /// Use this initializer from Objective-C. Swift callers should use
 /// <code>TeadsAdPlacementBannerConfig</code> and <code>TeadsAdPlacementBanner/init(_:delegate:)</code> instead.
-/// \param floorPrice Bid floor price in <em>US cents</em>. Only positive values are forwarded to the
+/// \param floorPrice Bid floor price in <em>US dollars</em>. Only positive values are forwarded to the
 /// bridge as <code>pbf</code>. Pass <code>0</code> if no floor price is required.
 ///
 - (nonnull instancetype)initWithArticleUrl:(NSURL * _Nonnull)articleUrl widgetId:(NSString * _Nonnull)widgetId installationKey:(NSString * _Nonnull)installationKey userId:(NSString * _Nullable)userId darkMode:(BOOL)darkMode extId:(NSString * _Nullable)extId extSecondaryId:(NSString * _Nullable)extSecondaryId obPubImp:(NSString * _Nullable)obPubImp floorPrice:(NSInteger)floorPrice delegate:(id <TeadsAdPlacementEventsDelegate> _Nullable)delegate;
@@ -817,7 +823,7 @@ SWIFT_PROTOCOL("_TtP8TeadsSDK23TeadsLogMessageDelegate_")
 @end
 
 /// Root placement delegate methods needed to follow Teads ad requests flow
-SWIFT_PROTOCOL("_TtP8TeadsSDK24TeadsAdPlacementDelegate_") SWIFT_DEPRECATED_MSG("This legacy placement delegate protocol will be removed in the next major version. Please migrate to the new CombinedSDK using TeadsAdPlacementEventsDelegate. For migration guidance, visit https://developers.teads.com/")
+SWIFT_PROTOCOL("_TtP8TeadsSDK24TeadsAdPlacementDelegate_") SWIFT_DEPRECATED_MSG("\nThis legacy placement delegate protocol will be removed in the next major version. Please migrate to the new CombinedSDK using TeadsAdPlacementEventsDelegate. For migration guidance, visit https://developers.teads.com/\n")
 @protocol TeadsAdPlacementDelegate <TeadsLogMessageDelegate>
 /// Called when the Teads SDK has not received an ad, the reason will be detailled in the parameter
 /// \param reason an object that contains the fail reason
@@ -856,7 +862,7 @@ SWIFT_CLASS("_TtC8TeadsSDK20TeadsAdPlacementFeed")
 /// Creates a feed placement with a bid floor price.
 /// Use this initializer from Objective-C. Swift callers should use
 /// <code>TeadsAdPlacementFeedConfig</code> and <code>TeadsAdPlacementFeed/init(_:delegate:)</code> instead.
-/// \param floorPrice Bid floor price in <em>US cents</em>. Only positive values are forwarded to the
+/// \param floorPrice Bid floor price in <em>US dollars</em>. Only positive values are forwarded to the
 /// bridge as <code>pbf</code>. Pass <code>0</code> if no floor price is required.
 ///
 - (nonnull instancetype)initWithArticleUrl:(NSURL * _Nonnull)articleUrl widgetId:(NSString * _Nonnull)widgetId installationKey:(NSString * _Nonnull)installationKey widgetIndex:(NSInteger)widgetIndex userId:(NSString * _Nullable)userId darkMode:(BOOL)darkMode extId:(NSString * _Nullable)extId extSecondaryId:(NSString * _Nullable)extSecondaryId obPubImp:(NSString * _Nullable)obPubImp floorPrice:(NSInteger)floorPrice delegate:(id <TeadsAdPlacementEventsDelegate> _Nullable)delegate;
@@ -906,7 +912,7 @@ SWIFT_CLASS("_TtC8TeadsSDK28TeadsAdPlacementInterstitial")
 /// Creates an interstitial placement with a bid floor price.
 /// Use this initializer from Objective-C. Swift callers should use
 /// <code>TeadsAdPlacementInterstitialConfig</code> and <code>TeadsAdPlacementInterstitial/init(_:delegate:)</code> instead.
-/// \param floorPrice Bid floor price in <em>US cents</em>. Only positive values are forwarded to the
+/// \param floorPrice Bid floor price in <em>US dollars</em>. Only positive values are forwarded to the
 /// bridge as <code>pbf</code>. Pass <code>0</code> if no floor price is required.
 ///
 - (nonnull instancetype)initWithArticleUrl:(NSURL * _Nonnull)articleUrl widgetId:(NSString * _Nonnull)widgetId installationKey:(NSString * _Nonnull)installationKey floorPrice:(NSInteger)floorPrice delegate:(id <TeadsAdPlacementEventsDelegate> _Nullable)delegate;
@@ -955,10 +961,44 @@ SWIFT_CLASS("_TtC8TeadsSDK21TeadsAdPlacementMedia")
 @property (nonatomic, readonly) enum TeadsAdPlacementType placementType;
 @end
 
+/// Delegate methods sending informations about Teads ads playback states.
+SWIFT_PROTOCOL("_TtP8TeadsSDK21TeadsPlaybackDelegate_")
+@protocol TeadsPlaybackDelegate
+@optional
+/// Called when an ad starts playing audio.
+/// \param ad The ad that has started playing audio.
+///
+- (void)adStartPlayingAudio:(TeadsAd * _Nonnull)ad;
+/// Called when an ad stops playing audio.
+/// \param ad The ad that has stopped playing audio.
+///
+- (void)adStopPlayingAudio:(TeadsAd * _Nonnull)ad;
+/// Called when an ad has started or resumed.
+/// \param ad The ad that has played or resumed.
+///
+- (void)didPlay:(TeadsAd * _Nonnull)ad;
+/// Called when an ad has been paused.
+/// \param ad The ad that has been paused.
+///
+- (void)didPause:(TeadsAd * _Nonnull)ad;
+/// Called when an ad has ended.
+/// \param ad The ad that has ended.
+///
+- (void)didComplete:(TeadsAd * _Nonnull)ad;
+@end
+
+@interface TeadsAdPlacementMedia (SWIFT_EXTENSION(TeadsSDK)) <TeadsPlaybackDelegate>
+- (void)adStartPlayingAudio:(TeadsAd * _Nonnull)ad;
+- (void)adStopPlayingAudio:(TeadsAd * _Nonnull)ad;
+- (void)didPlay:(TeadsAd * _Nonnull)ad;
+- (void)didPause:(TeadsAd * _Nonnull)ad;
+- (void)didComplete:(TeadsAd * _Nonnull)ad;
+@end
+
 @class TeadsInReadAd;
 @class TeadsAdRatio;
 /// Delegate methods needed to follow Teads inRead ad requests flow
-SWIFT_PROTOCOL("_TtP8TeadsSDK30TeadsInReadAdPlacementDelegate_") SWIFT_DEPRECATED_MSG("This legacy InRead placement delegate will be removed in the next major version. Please migrate to the new CombinedSDK using TeadsAdPlacementEventsDelegate. For migration guidance, visit https://developers.teads.com/")
+SWIFT_PROTOCOL("_TtP8TeadsSDK30TeadsInReadAdPlacementDelegate_") SWIFT_DEPRECATED_MSG("\nThis legacy InRead placement delegate will be removed in the next major version. Please migrate to the new CombinedSDK using TeadsAdPlacementEventsDelegate. For migration guidance, visit https://developers.teads.com/\n")
 @protocol TeadsInReadAdPlacementDelegate <TeadsAdPlacementDelegate>
 /// Called when the Teads SDK has received an ad for you to display
 /// \param ad The teadsAd object
@@ -994,40 +1034,6 @@ SWIFT_PROTOCOL("_TtP8TeadsSDK30TeadsInReadAdPlacementDelegate_") SWIFT_DEPRECATE
 - (void)adOpportunityTrackerViewWithTrackerView:(TeadsAdOpportunityTrackerView * _Nonnull)trackerView;
 @end
 
-/// Delegate methods sending informations about Teads ads playback states.
-SWIFT_PROTOCOL("_TtP8TeadsSDK21TeadsPlaybackDelegate_")
-@protocol TeadsPlaybackDelegate
-@optional
-/// Called when an ad starts playing audio.
-/// \param ad The ad that has started playing audio.
-///
-- (void)adStartPlayingAudio:(TeadsAd * _Nonnull)ad;
-/// Called when an ad stops playing audio.
-/// \param ad The ad that has stopped playing audio.
-///
-- (void)adStopPlayingAudio:(TeadsAd * _Nonnull)ad;
-/// Called when an ad has started or resumed.
-/// \param ad The ad that has played or resumed.
-///
-- (void)didPlay:(TeadsAd * _Nonnull)ad;
-/// Called when an ad has been paused.
-/// \param ad The ad that has been paused.
-///
-- (void)didPause:(TeadsAd * _Nonnull)ad;
-/// Called when an ad has ended.
-/// \param ad The ad that has ended.
-///
-- (void)didComplete:(TeadsAd * _Nonnull)ad;
-@end
-
-@interface TeadsAdPlacementMedia (SWIFT_EXTENSION(TeadsSDK)) <TeadsPlaybackDelegate>
-- (void)adStartPlayingAudio:(TeadsAd * _Nonnull)ad;
-- (void)adStopPlayingAudio:(TeadsAd * _Nonnull)ad;
-- (void)didPlay:(TeadsAd * _Nonnull)ad;
-- (void)didPause:(TeadsAd * _Nonnull)ad;
-- (void)didComplete:(TeadsAd * _Nonnull)ad;
-@end
-
 @class TeadsNativeAdView;
 SWIFT_CLASS("_TtC8TeadsSDK27TeadsAdPlacementMediaNative")
 @interface TeadsAdPlacementMediaNative : NSObject
@@ -1040,7 +1046,7 @@ SWIFT_CLASS("_TtC8TeadsSDK27TeadsAdPlacementMediaNative")
 
 @class TeadsNativeAd;
 /// Delegate methods needed to follow Teads native ad requests flow
-SWIFT_PROTOCOL("_TtP8TeadsSDK30TeadsNativeAdPlacementDelegate_") SWIFT_DEPRECATED_MSG("This legacy Native placement delegate will be removed in the next major version. Please migrate to the new CombinedSDK using TeadsAdPlacementEventsDelegate. For migration guidance, visit https://developers.teads.com/")
+SWIFT_PROTOCOL("_TtP8TeadsSDK30TeadsNativeAdPlacementDelegate_") SWIFT_DEPRECATED_MSG("\nThis legacy Native placement delegate will be removed in the next major version. Please migrate to the new CombinedSDK using TeadsAdPlacementEventsDelegate. For migration guidance, visit https://developers.teads.com/\n")
 @protocol TeadsNativeAdPlacementDelegate <TeadsAdPlacementDelegate>
 /// Called when the Teads SDK has received an ad for you to display
 /// \param ad The teadsAd object
@@ -1074,6 +1080,10 @@ SWIFT_CLASS("_TtC8TeadsSDK31TeadsAdPlacementRecommendations")
 - (nonnull instancetype)initWithArticleUrl:(NSURL * _Nonnull)articleUrl widgetId:(NSString * _Nonnull)widgetId widgetIndex:(NSInteger)widgetIndex externalID:(NSString * _Nullable)externalID delegate:(id <TeadsAdPlacementEventsDelegate> _Nullable)delegate;
 /// Convenience initializer for platform requests
 - (nonnull instancetype)initWithWidgetId:(NSString * _Nonnull)widgetId widgetIndex:(NSInteger)widgetIndex contentUrl:(NSString * _Nullable)contentUrl portalUrl:(NSString * _Nullable)portalUrl bundleUrl:(NSString * _Nullable)bundleUrl lang:(NSString * _Nullable)lang psub:(NSString * _Nullable)psub delegate:(id <TeadsAdPlacementEventsDelegate> _Nullable)delegate;
+/// Opt-in click handler: presents a StoreKit overlay for app-install recs, falling back to
+/// opening the rec’s URL when SKAN declines or the rec carries no attribution payload.
+/// Publishers who already open <code>rec.url</code> themselves don’t need to call this.
+- (void)handleClick:(OBRecommendation * _Nonnull)rec;
 - (void)loadAdWithCompletion:(void (^ _Nonnull)(OBRecommendationResponse * _Nonnull))completion;
 - (nonnull instancetype)init SWIFT_UNAVAILABLE;
 + (nonnull instancetype)new SWIFT_UNAVAILABLE_MSG("-init is unavailable");
@@ -1171,7 +1181,7 @@ typedef SWIFT_ENUM(NSInteger, TeadsAdPlacementType, open) {
 };
 
 /// This class is used to help in resizing a given ad view to a given aspect ratio.
-SWIFT_CLASS("_TtC8TeadsSDK12TeadsAdRatio") SWIFT_DEPRECATED_MSG("This legacy ad ratio class will be removed in the next major version. Please migrate to the new CombinedSDK. For migration guidance, visit https://developers.teads.com/")
+SWIFT_CLASS("_TtC8TeadsSDK12TeadsAdRatio") SWIFT_DEPRECATED_MSG("\nThis legacy ad ratio class will be removed in the next major version. Please migrate to the new CombinedSDK. For migration guidance, visit https://developers.teads.com/\n")
 @interface TeadsAdRatio : NSObject
 /// The <code>zero</code> size ratio.
 /// note:
@@ -1391,12 +1401,12 @@ SWIFT_CLASS("_TtC8TeadsSDK20TeadsAdapterSettings")
 /// important:
 /// Adapters internal purpose only
 - (void)setIntegrationWithType:(TeadsAdapterIntegrationType * _Nonnull)integration version:(NSString * _Nonnull)version;
-/// Set the bid floor price in US cents.
+/// Set the bid floor price in US dollars.
 /// The value is forwarded to the MV bridge under the <code>pbf</code> key.
-/// Non-positive values are ignored — pass a value <code>> 0</code> to set a floor price.
-/// \param price Floor price in US cents. Must be greater than zero.
+/// Non-positive and non-finite values are ignored — pass a value <code>> 0</code> to set a floor price.
+/// \param price Floor price in US dollars, decimals allowed. Must be greater than zero.
 ///
-- (void)setFloorPrice:(NSInteger)price;
+- (void)setFloorPrice:(double)price;
 @end
 
 /// Fullscreen lifecycle events emitted by placements that present content fullscreen (e.g. interstitial).
@@ -1419,7 +1429,7 @@ SWIFT_PROTOCOL("_TtP8TeadsSDK29TeadsFullScreenEventsDelegate_")
 /// This instance is returned through <code>TeadsInReadAdPlacementDelegate/didReceiveAd(ad:adRatio:)</code>
 /// note:
 /// you need use <code>TeadsInReadAdView</code> to bind a <code>TeadsInReadAd</code>
-SWIFT_CLASS("_TtC8TeadsSDK13TeadsInReadAd") SWIFT_DEPRECATED_MSG("This legacy InRead ad class will be removed in the next major version. Please migrate to the new CombinedSDK using TeadsAdPlacementMedia. For migration guidance, visit https://developers.teads.com/")
+SWIFT_CLASS("_TtC8TeadsSDK13TeadsInReadAd") SWIFT_DEPRECATED_MSG("\nThis legacy InRead ad class will be removed in the next major version. Please migrate to the new CombinedSDK using TeadsAdPlacementMedia. For migration guidance, visit https://developers.teads.com/\n")
 @interface TeadsInReadAd : TeadsAd
 @end
 
@@ -1437,7 +1447,7 @@ SWIFT_CLASS("_TtC8TeadsSDK13TeadsInReadAd") SWIFT_DEPRECATED_MSG("This legacy In
 /// You must own/retain <code>TeadsInReadAdPlacement</code> instance, otherwise ads could not be delivered properly
 /// note:
 /// See <a href="https://support.teads.tv/support/solutions/articles/36000314722-inread-classic-integration">InRead implementation guide</a> documentation
-SWIFT_PROTOCOL("_TtP8TeadsSDK22TeadsInReadAdPlacement_") SWIFT_DEPRECATED_MSG("This legacy InRead placement protocol will be removed in the next major version. Please migrate to the new CombinedSDK using Teads.createPlacement<TeadsAdPlacementMedia>(with:delegate:). For migration guidance, visit https://developers.teads.com/")
+SWIFT_PROTOCOL("_TtP8TeadsSDK22TeadsInReadAdPlacement_") SWIFT_DEPRECATED_MSG("\nThis legacy InRead placement protocol will be removed in the next major version. Please migrate to the new CombinedSDK using Teads.createPlacement<TeadsAdPlacementMedia>(with:delegate:). For migration guidance, visit https://developers.teads.com/\n")
 @protocol TeadsInReadAdPlacement <TeadsAdPlacement>
 /// TeadsInReadAdPlacementDelegate to follow ad placement lifecycle
 @property (nonatomic, strong) id <TeadsInReadAdPlacementDelegate> _Nullable delegate;
@@ -1571,7 +1581,7 @@ SWIFT_CLASS("_TtC8TeadsSDK13TeadsNativeAd")
 /// You must own/retain <code>TeadsNativeAdPlacement</code> instance, otherwise ads could not be delivered properly
 /// note:
 /// See <a href="https://support.teads.tv/support/solutions/articles/36000314757-native-ad-classic-integration">Native implementation guide</a> documentation
-SWIFT_PROTOCOL("_TtP8TeadsSDK22TeadsNativeAdPlacement_") SWIFT_DEPRECATED_MSG("This legacy Native placement protocol will be removed in the next major version. Please migrate to the new CombinedSDK using Teads.createPlacement<TeadsAdPlacementFeed>(with:delegate:) or Teads.createPlacement<TeadsAdPlacementMediaNative>(with:delegate:). For migration guidance, visit https://developers.teads.com/")
+SWIFT_PROTOCOL("_TtP8TeadsSDK22TeadsNativeAdPlacement_") SWIFT_DEPRECATED_MSG("\nThis legacy Native placement protocol will be removed in the next major version. Please migrate to the new CombinedSDK using Teads.createPlacement<TeadsAdPlacementFeed>(with:delegate:) or Teads.createPlacement<TeadsAdPlacementMediaNative>(with:delegate:). For migration guidance, visit https://developers.teads.com/\n")
 @protocol TeadsNativeAdPlacement <TeadsAdPlacement>
 /// TeadsNativeAdPlacementDelegate to follow ad placement lifecycle
 @property (nonatomic, strong) id <TeadsNativeAdPlacementDelegate> _Nullable delegate;

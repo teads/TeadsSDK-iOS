@@ -1,14 +1,19 @@
 Pod::Spec.new do |s|
 
     s.name                      = 'TeadsSASAdapter'
-    s.version                   = '6.2.2'
-    s.summary                   = "SAS Adapter for Teads' iOS SDK"
+    s.version                   = '6.3.0'
+    s.summary                   = "[DEPRECATED] Smart Display SDK 7 Adapter for Teads' iOS SDK - use TeadsEquativAdapter"
     s.module_name               = 'TeadsSASAdapter'
+    s.deprecated                = true
     s.description               = <<-DESC
-                                Use this adapter to include Teads as a demand source in your mediation waterfall
+                                DEPRECATED - no further updates, critical fixes only at Teads' discretion.
+                                This adapter targets Smart Display SDK 7, the previous generation of
+                                Equativ's mediation SDK. Migrate to TeadsEquativAdapter, which targets
+                                Equativ Display SDK 8. The two pods cannot be installed in the same
+                                target: both Equativ SDK generations vendor a framework named SASDisplayKit.
                                 DESC
     s.homepage                  = 'https://github.com/teads/TeadsSDK-iOS'
-    s.documentation_url         = 'https://developers.teads.com/docs/iOS-SDK/Mediation/smart_inread'
+    s.documentation_url         = 'https://sdk.teads.com/docs/ios/Mediation/smart'
     s.license                   = { :type => 'Copyright', :text => 'Copyright Teads 2026' }
     s.authors                   = { 'Teads' => 'support-sdk@teads.tv'}
 

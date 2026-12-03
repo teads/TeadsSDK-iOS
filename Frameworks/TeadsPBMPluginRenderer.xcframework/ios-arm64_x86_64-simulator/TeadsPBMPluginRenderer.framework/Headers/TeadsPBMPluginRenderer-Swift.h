@@ -308,6 +308,19 @@ typedef unsigned int swift_uint4  __attribute__((__ext_vector_type__(4)));
 
 #if defined(__OBJC__)
 
+@class NSString;
+@interface Bid (SWIFT_EXTENSION(TeadsPBMPluginRenderer))
+/// Serializes the bid to a JSON string using <code>JSONEncoder</code>.
+///
+/// throws:
+/// <code>TeadsPluginError.jsonSerialization</code> if encoding fails.
+/// <code>TeadsPluginError.stringEncoding</code> if UTF-8 conversion fails.
+///
+/// returns:
+/// A JSON string representation of the bid payload.
+- (NSString * _Nullable)stringifyAndReturnError:(NSError * _Nullable * _Nullable)error SWIFT_WARN_UNUSED_RESULT;
+@end
+
 @class TeadsAdapterSettings;
 SWIFT_CLASS("_TtC22TeadsPBMPluginRenderer22TeadsPBMPluginRenderer")
 @interface TeadsPBMPluginRenderer : NSObject
@@ -341,9 +354,7 @@ SWIFT_CLASS("_TtC22TeadsPBMPluginRenderer22TeadsPBMPluginRenderer")
 - (void)didExpandedToFullscreenWithAd:(TeadsAd * _Nonnull)ad;
 @end
 
-@class NSString;
 @protocol PluginEventDelegate;
-@class Bid;
 @class AdUnitConfig;
 @protocol DisplayViewLoadingDelegate;
 @protocol DisplayViewInteractionDelegate;
@@ -687,6 +698,19 @@ typedef unsigned int swift_uint4  __attribute__((__ext_vector_type__(4)));
 
 #if defined(__OBJC__)
 
+@class NSString;
+@interface Bid (SWIFT_EXTENSION(TeadsPBMPluginRenderer))
+/// Serializes the bid to a JSON string using <code>JSONEncoder</code>.
+///
+/// throws:
+/// <code>TeadsPluginError.jsonSerialization</code> if encoding fails.
+/// <code>TeadsPluginError.stringEncoding</code> if UTF-8 conversion fails.
+///
+/// returns:
+/// A JSON string representation of the bid payload.
+- (NSString * _Nullable)stringifyAndReturnError:(NSError * _Nullable * _Nullable)error SWIFT_WARN_UNUSED_RESULT;
+@end
+
 @class TeadsAdapterSettings;
 SWIFT_CLASS("_TtC22TeadsPBMPluginRenderer22TeadsPBMPluginRenderer")
 @interface TeadsPBMPluginRenderer : NSObject
@@ -720,9 +744,7 @@ SWIFT_CLASS("_TtC22TeadsPBMPluginRenderer22TeadsPBMPluginRenderer")
 - (void)didExpandedToFullscreenWithAd:(TeadsAd * _Nonnull)ad;
 @end
 
-@class NSString;
 @protocol PluginEventDelegate;
-@class Bid;
 @class AdUnitConfig;
 @protocol DisplayViewLoadingDelegate;
 @protocol DisplayViewInteractionDelegate;

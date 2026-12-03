@@ -10,6 +10,14 @@ import SASDisplayKit
 import TeadsSDK
 import UIKit
 
+/// Serves Teads native ads through Smart Display SDK 7 native mediation.
+///
+/// - warning: Deprecated. Equativ has moved to Display SDK 8; this adapter targets the previous
+/// generation, Smart Display SDK 7. It receives no further updates — critical fixes only, at the
+/// team's discretion. Migrate to the `TeadsEquativAdapter` pod, which targets Equativ Display SDK 8.
+///
+/// Equativ Display SDK 8 has no native mediation contract, so Teads native has no
+/// Equativ path going forward.
 @objc(TeadsSASNativeAdapter)
 final class TeadsSASNativeAdapter: NSObject, SASMediationNativeAdAdapter {
     weak var delegate: SASMediationNativeAdAdapterDelegate?

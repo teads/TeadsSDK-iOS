@@ -1912,12 +1912,14 @@
               }
             ],
             "declKind": "Func",
-            "usr": "s:12PrebidMobile3BidC22TeadsPBMPluginRendererE9stringifySSyKF",
+            "usr": "c:@CM@TeadsPBMPluginRenderer@PrebidMobile@objc(cs)Bid(im)stringifyAndReturnError:",
             "mangledName": "$s12PrebidMobile3BidC22TeadsPBMPluginRendererE9stringifySSyKF",
             "moduleName": "TeadsPBMPluginRenderer",
             "declAttributes": [
+              "Dynamic",
               "AccessControl",
-              "RawDocComment"
+              "RawDocComment",
+              "ObjC"
             ],
             "isFromExtension": true,
             "throwing": true,

@@ -1,0 +1,1478 @@
+{
+  "ABIRoot": {
+    "kind": "Root",
+    "name": "TeadsEquativAdapter",
+    "printedName": "TeadsEquativAdapter",
+    "children": [
+      {
+        "kind": "Import",
+        "name": "SASDisplayKit",
+        "printedName": "SASDisplayKit",
+        "declKind": "Import",
+        "moduleName": "TeadsEquativAdapter",
+        "declAttributes": [
+          "RawDocComment"
+        ]
+      },
+      {
+        "kind": "Import",
+        "name": "TeadsSDK",
+        "printedName": "TeadsSDK",
+        "declKind": "Import",
+        "moduleName": "TeadsEquativAdapter",
+        "declAttributes": [
+          "SPIAccessControl"
+        ]
+      },
+      {
+        "kind": "Import",
+        "name": "UIKit",
+        "printedName": "UIKit",
+        "declKind": "Import",
+        "moduleName": "TeadsEquativAdapter"
+      },
+      {
+        "kind": "TypeDecl",
+        "name": "TeadsEquativInterstitialAdapter",
+        "printedName": "TeadsEquativInterstitialAdapter",
+        "children": [
+          {
+            "kind": "Var",
+            "name": "delegate",
+            "printedName": "delegate",
+            "children": [
+              {
+                "kind": "TypeNominal",
+                "name": "WeakStorage",
+                "printedName": "(any SASDisplayKit.SASMediationInterstitialAdapterDelegate)?"
+              }
+            ],
+            "declKind": "Var",
+            "usr": "c:@M@TeadsEquativAdapter@objc(cs)TeadsEquativInterstitialAdapter(py)delegate",
+            "mangledName": "$s19TeadsEquativAdapter0ab12InterstitialC0C8delegateSo012SASMediationdC8Delegate_pSgvp",
+            "moduleName": "TeadsEquativAdapter",
+            "objc_name": "delegate",
+            "declAttributes": [
+              "HasInitialValue",
+              "Final",
+              "ObjC",
+              "HasStorage",
+              "ReferenceOwnership",
+              "AccessControl"
+            ],
+            "ownership": 1,
+            "hasStorage": true,
+            "accessors": [
+              {
+                "kind": "Accessor",
+                "name": "Get",
+                "printedName": "Get()",
+                "children": [
+                  {
+                    "kind": "TypeNominal",
+                    "name": "Optional",
+                    "printedName": "(any SASDisplayKit.SASMediationInterstitialAdapterDelegate)?",
+                    "children": [
+                      {
+                        "kind": "TypeNominal",
+                        "name": "SASMediationInterstitialAdapterDelegate",
+                        "printedName": "any SASDisplayKit.SASMediationInterstitialAdapterDelegate",
+                        "usr": "c:objc(pl)SASMediationInterstitialAdapterDelegate"
+                      }
+                    ],
+                    "usr": "s:Sq"
+                  }
+                ],
+                "declKind": "Accessor",
+                "usr": "c:@M@TeadsEquativAdapter@objc(cs)TeadsEquativInterstitialAdapter(im)delegate",
+                "mangledName": "$s19TeadsEquativAdapter0ab12InterstitialC0C8delegateSo012SASMediationdC8Delegate_pSgvg",
+                "moduleName": "TeadsEquativAdapter",
+                "implicit": true,
+                "objc_name": "delegate",
+                "declAttributes": [
+                  "Final",
+                  "ObjC"
+                ],
+                "accessorKind": "get"
+              },
+              {
+                "kind": "Accessor",
+                "name": "Set",
+                "printedName": "Set()",
+                "children": [
+                  {
+                    "kind": "TypeNominal",
+                    "name": "Void",
+                    "printedName": "()"
+                  },
+                  {
+                    "kind": "TypeNominal",
+                    "name": "Optional",
+                    "printedName": "(any SASDisplayKit.SASMediationInterstitialAdapterDelegate)?",
+                    "children": [
+                      {
+                        "kind": "TypeNominal",
+                        "name": "SASMediationInterstitialAdapterDelegate",
+                        "printedName": "any SASDisplayKit.SASMediationInterstitialAdapterDelegate",
+                        "usr": "c:objc(pl)SASMediationInterstitialAdapterDelegate"
+                      }
+                    ],
+                    "usr": "s:Sq"
+                  }
+                ],
+                "declKind": "Accessor",
+                "usr": "c:@M@TeadsEquativAdapter@objc(cs)TeadsEquativInterstitialAdapter(im)setDelegate:",
+                "mangledName": "$s19TeadsEquativAdapter0ab12InterstitialC0C8delegateSo012SASMediationdC8Delegate_pSgvs",
+                "moduleName": "TeadsEquativAdapter",
+                "implicit": true,
+                "objc_name": "setDelegate:",
+                "declAttributes": [
+                  "Final",
+                  "ObjC"
+                ],
+                "accessorKind": "set"
+              },
+              {
+                "kind": "Accessor",
+                "name": "Modify",
+                "printedName": "Modify()",
+                "children": [
+                  {
+                    "kind": "TypeNominal",
+                    "name": "Void",
+                    "printedName": "()"
+                  }
+                ],
+                "declKind": "Accessor",
+                "usr": "s:19TeadsEquativAdapter0ab12InterstitialC0C8delegateSo012SASMediationdC8Delegate_pSgvM",
+                "mangledName": "$s19TeadsEquativAdapter0ab12InterstitialC0C8delegateSo012SASMediationdC8Delegate_pSgvM",
+                "moduleName": "TeadsEquativAdapter",
+                "implicit": true,
+                "declAttributes": [
+                  "Final"
+                ],
+                "accessorKind": "_modify"
+              }
+            ]
+          },
+          {
+            "kind": "Var",
+            "name": "sdkName",
+            "printedName": "sdkName",
+            "children": [
+              {
+                "kind": "TypeNominal",
+                "name": "String",
+                "printedName": "Swift.String",
+                "usr": "s:SS"
+              }
+            ],
+            "declKind": "Var",
+            "usr": "c:@M@TeadsEquativAdapter@objc(cs)TeadsEquativInterstitialAdapter(py)sdkName",
+            "mangledName": "$s19TeadsEquativAdapter0ab12InterstitialC0C7sdkNameSSvp",
+            "moduleName": "TeadsEquativAdapter",
+            "objc_name": "sdkName",
+            "declAttributes": [
+              "HasInitialValue",
+              "Final",
+              "ObjC",
+              "HasStorage",
+              "AccessControl"
+            ],
+            "isLet": true,
+            "hasStorage": true,
+            "accessors": [
+              {
+                "kind": "Accessor",
+                "name": "Get",
+                "printedName": "Get()",
+                "children": [
+                  {
+                    "kind": "TypeNominal",
+                    "name": "String",
+                    "printedName": "Swift.String",
+                    "usr": "s:SS"
+                  }
+                ],
+                "declKind": "Accessor",
+                "usr": "c:@M@TeadsEquativAdapter@objc(cs)TeadsEquativInterstitialAdapter(im)sdkName",
+                "mangledName": "$s19TeadsEquativAdapter0ab12InterstitialC0C7sdkNameSSvg",
+                "moduleName": "TeadsEquativAdapter",
+                "implicit": true,
+                "objc_name": "sdkName",
+                "declAttributes": [
+                  "Final",
+                  "ObjC"
+                ],
+                "accessorKind": "get"
+              }
+            ]
+          },
+          {
+            "kind": "Var",
+            "name": "sdkVersion",
+            "printedName": "sdkVersion",
+            "children": [
+              {
+                "kind": "TypeNominal",
+                "name": "String",
+                "printedName": "Swift.String",
+                "usr": "s:SS"
+              }
+            ],
+            "declKind": "Var",
+            "usr": "c:@M@TeadsEquativAdapter@objc(cs)TeadsEquativInterstitialAdapter(py)sdkVersion",
+            "mangledName": "$s19TeadsEquativAdapter0ab12InterstitialC0C10sdkVersionSSvp",
+            "moduleName": "TeadsEquativAdapter",
+            "objc_name": "sdkVersion",
+            "declAttributes": [
+              "HasInitialValue",
+              "Final",
+              "ObjC",
+              "HasStorage",
+              "AccessControl"
+            ],
+            "isLet": true,
+            "hasStorage": true,
+            "accessors": [
+              {
+                "kind": "Accessor",
+                "name": "Get",
+                "printedName": "Get()",
+                "children": [
+                  {
+                    "kind": "TypeNominal",
+                    "name": "String",
+                    "printedName": "Swift.String",
+                    "usr": "s:SS"
+                  }
+                ],
+                "declKind": "Accessor",
+                "usr": "c:@M@TeadsEquativAdapter@objc(cs)TeadsEquativInterstitialAdapter(im)sdkVersion",
+                "mangledName": "$s19TeadsEquativAdapter0ab12InterstitialC0C10sdkVersionSSvg",
+                "moduleName": "TeadsEquativAdapter",
+                "implicit": true,
+                "objc_name": "sdkVersion",
+                "declAttributes": [
+                  "Final",
+                  "ObjC"
+                ],
+                "accessorKind": "get"
+              }
+            ]
+          },
+          {
+            "kind": "Var",
+            "name": "adapterVersion",
+            "printedName": "adapterVersion",
+            "children": [
+              {
+                "kind": "TypeNominal",
+                "name": "String",
+                "printedName": "Swift.String",
+                "usr": "s:SS"
+              }
+            ],
+            "declKind": "Var",
+            "usr": "c:@M@TeadsEquativAdapter@objc(cs)TeadsEquativInterstitialAdapter(py)adapterVersion",
+            "mangledName": "$s19TeadsEquativAdapter0ab12InterstitialC0C14adapterVersionSSvp",
+            "moduleName": "TeadsEquativAdapter",
+            "objc_name": "adapterVersion",
+            "declAttributes": [
+              "HasInitialValue",
+              "Final",
+              "ObjC",
+              "HasStorage",
+              "AccessControl"
+            ],
+            "isLet": true,
+            "hasStorage": true,
+            "accessors": [
+              {
+                "kind": "Accessor",
+                "name": "Get",
+                "printedName": "Get()",
+                "children": [
+                  {
+                    "kind": "TypeNominal",
+                    "name": "String",
+                    "printedName": "Swift.String",
+                    "usr": "s:SS"
+                  }
+                ],
+                "declKind": "Accessor",
+                "usr": "c:@M@TeadsEquativAdapter@objc(cs)TeadsEquativInterstitialAdapter(im)adapterVersion",
+                "mangledName": "$s19TeadsEquativAdapter0ab12InterstitialC0C14adapterVersionSSvg",
+                "moduleName": "TeadsEquativAdapter",
+                "implicit": true,
+                "objc_name": "adapterVersion",
+                "declAttributes": [
+                  "Final",
+                  "ObjC"
+                ],
+                "accessorKind": "get"
+              }
+            ]
+          },
+          {
+            "kind": "Function",
+            "name": "loadAd",
+            "printedName": "loadAd(withServerSideParameters:clientSideParameters:)",
+            "children": [
+              {
+                "kind": "TypeNominal",
+                "name": "Void",
+                "printedName": "()"
+              },
+              {
+                "kind": "TypeNominal",
+                "name": "String",
+                "printedName": "Swift.String",
+                "usr": "s:SS"
+              },
+              {
+                "kind": "TypeNominal",
+                "name": "Optional",
+                "printedName": "[Swift.String : Any]?",
+                "children": [
+                  {
+                    "kind": "TypeNominal",
+                    "name": "Dictionary",
+                    "printedName": "[Swift.String : Any]",
+                    "children": [
+                      {
+                        "kind": "TypeNominal",
+                        "name": "String",
+                        "printedName": "Swift.String",
+                        "usr": "s:SS"
+                      },
+                      {
+                        "kind": "TypeNominal",
+                        "name": "ProtocolComposition",
+                        "printedName": "Any"
+                      }
+                    ],
+                    "usr": "s:SD"
+                  }
+                ],
+                "usr": "s:Sq"
+              }
+            ],
+            "declKind": "Func",
+            "usr": "c:@M@TeadsEquativAdapter@objc(cs)TeadsEquativInterstitialAdapter(im)loadAdWithServerSideParameters:clientSideParameters:",
+            "mangledName": "$s19TeadsEquativAdapter0ab12InterstitialC0C6loadAd24withServerSideParameters06clientiJ0ySS_SDySSypGSgtF",
+            "moduleName": "TeadsEquativAdapter",
+            "objc_name": "loadAdWithServerSideParameters:clientSideParameters:",
+            "declAttributes": [
+              "Final",
+              "ObjC",
+              "AccessControl"
+            ],
+            "funcSelfKind": "NonMutating"
+          },
+          {
+            "kind": "Function",
+            "name": "show",
+            "printedName": "show(withModalParentViewController:)",
+            "children": [
+              {
+                "kind": "TypeNominal",
+                "name": "Void",
+                "printedName": "()"
+              },
+              {
+                "kind": "TypeNominal",
+                "name": "UIViewController",
+                "printedName": "UIKit.UIViewController",
+                "usr": "c:objc(cs)UIViewController"
+              }
+            ],
+            "declKind": "Func",
+            "usr": "c:@M@TeadsEquativAdapter@objc(cs)TeadsEquativInterstitialAdapter(im)showWithModalParentViewController:",
+            "mangledName": "$s19TeadsEquativAdapter0ab12InterstitialC0C4show29withModalParentViewControllerySo06UIViewJ0C_tF",
+            "moduleName": "TeadsEquativAdapter",
+            "objc_name": "showWithModalParentViewController:",
+            "declAttributes": [
+              "Final",
+              "ObjC",
+              "AccessControl"
+            ],
+            "funcSelfKind": "NonMutating"
+          },
+          {
+            "kind": "Constructor",
+            "name": "init",
+            "printedName": "init()",
+            "children": [
+              {
+                "kind": "TypeNominal",
+                "name": "TeadsEquativInterstitialAdapter",
+                "printedName": "TeadsEquativAdapter.TeadsEquativInterstitialAdapter",
+                "usr": "c:@M@TeadsEquativAdapter@objc(cs)TeadsEquativInterstitialAdapter"
+              }
+            ],
+            "declKind": "Constructor",
+            "usr": "c:@M@TeadsEquativAdapter@objc(cs)TeadsEquativInterstitialAdapter(im)init",
+            "mangledName": "$s19TeadsEquativAdapter0ab12InterstitialC0CACycfc",
+            "moduleName": "TeadsEquativAdapter",
+            "overriding": true,
+            "implicit": true,
+            "objc_name": "init",
+            "declAttributes": [
+              "Dynamic",
+              "ObjC",
+              "Override"
+            ],
+            "init_kind": "Designated"
+          },
+          {
+            "kind": "Function",
+            "name": "adPlacement",
+            "printedName": "adPlacement(_:didEmitEvent:data:)",
+            "children": [
+              {
+                "kind": "TypeNominal",
+                "name": "Void",
+                "printedName": "()"
+              },
+              {
+                "kind": "TypeNominal",
+                "name": "Optional",
+                "printedName": "(any TeadsSDK.TeadsAdPlacementIdentifiable)?",
+                "children": [
+                  {
+                    "kind": "TypeNominal",
+                    "name": "TeadsAdPlacementIdentifiable",
+                    "printedName": "any TeadsSDK.TeadsAdPlacementIdentifiable",
+                    "usr": "c:@M@TeadsSDK@objc(pl)TeadsAdPlacementIdentifiable"
+                  }
+                ],
+                "usr": "s:Sq"
+              },
+              {
+                "kind": "TypeNominal",
+                "name": "TeadsAdPlacementEventName",
+                "printedName": "TeadsSDK.TeadsAdPlacementEventName",
+                "usr": "c:@M@TeadsSDK@E@TeadsAdPlacementEventName"
+              },
+              {
+                "kind": "TypeNominal",
+                "name": "Optional",
+                "printedName": "[Swift.String : Any]?",
+                "children": [
+                  {
+                    "kind": "TypeNominal",
+                    "name": "Dictionary",
+                    "printedName": "[Swift.String : Any]",
+                    "children": [
+                      {
+                        "kind": "TypeNominal",
+                        "name": "String",
+                        "printedName": "Swift.String",
+                        "usr": "s:SS"
+                      },
+                      {
+                        "kind": "TypeNominal",
+                        "name": "ProtocolComposition",
+                        "printedName": "Any"
+                      }
+                    ],
+                    "usr": "s:SD"
+                  }
+                ],
+                "usr": "s:Sq"
+              }
+            ],
+            "declKind": "Func",
+            "usr": "c:@CM@TeadsEquativAdapter@objc(cs)TeadsEquativInterstitialAdapter(im)adPlacement:didEmitEvent:data:",
+            "mangledName": "$s19TeadsEquativAdapter0ab12InterstitialC0C11adPlacement_12didEmitEvent4datay0A3SDK0a2AdF12Identifiable_pSg_AG0alfI4NameOSDySSypGSgtF",
+            "moduleName": "TeadsEquativAdapter",
+            "objc_name": "adPlacement:didEmitEvent:data:",
+            "declAttributes": [
+              "Final",
+              "ObjC",
+              "AccessControl"
+            ],
+            "isFromExtension": true,
+            "funcSelfKind": "NonMutating"
+          },
+          {
+            "kind": "Function",
+            "name": "fullScreenPlacement",
+            "printedName": "fullScreenPlacement(_:didEmitEvent:data:)",
+            "children": [
+              {
+                "kind": "TypeNominal",
+                "name": "Void",
+                "printedName": "()"
+              },
+              {
+                "kind": "TypeNominal",
+                "name": "Optional",
+                "printedName": "(any TeadsSDK.TeadsAdPlacementIdentifiable)?",
+                "children": [
+                  {
+                    "kind": "TypeNominal",
+                    "name": "TeadsAdPlacementIdentifiable",
+                    "printedName": "any TeadsSDK.TeadsAdPlacementIdentifiable",
+                    "usr": "c:@M@TeadsSDK@objc(pl)TeadsAdPlacementIdentifiable"
+                  }
+                ],
+                "usr": "s:Sq"
+              },
+              {
+                "kind": "TypeNominal",
+                "name": "TeadsFullScreenEventName",
+                "printedName": "TeadsSDK.TeadsFullScreenEventName",
+                "usr": "c:@M@TeadsSDK@E@TeadsFullScreenEventName"
+              },
+              {
+                "kind": "TypeNominal",
+                "name": "Optional",
+                "printedName": "[Swift.String : Any]?",
+                "children": [
+                  {
+                    "kind": "TypeNominal",
+                    "name": "Dictionary",
+                    "printedName": "[Swift.String : Any]",
+                    "children": [
+                      {
+                        "kind": "TypeNominal",
+                        "name": "String",
+                        "printedName": "Swift.String",
+                        "usr": "s:SS"
+                      },
+                      {
+                        "kind": "TypeNominal",
+                        "name": "ProtocolComposition",
+                        "printedName": "Any"
+                      }
+                    ],
+                    "usr": "s:SD"
+                  }
+                ],
+                "usr": "s:Sq"
+              }
+            ],
+            "declKind": "Func",
+            "usr": "c:@CM@TeadsEquativAdapter@objc(cs)TeadsEquativInterstitialAdapter(im)fullScreenPlacement:didEmitEvent:data:",
+            "mangledName": "$s19TeadsEquativAdapter0ab12InterstitialC0C19fullScreenPlacement_12didEmitEvent4datay0A3SDK0a2AdG12Identifiable_pSg_AG0a4FullfJ4NameOSDySSypGSgtF",
+            "moduleName": "TeadsEquativAdapter",
+            "objc_name": "fullScreenPlacement:didEmitEvent:data:",
+            "declAttributes": [
+              "Final",
+              "ObjC",
+              "AccessControl"
+            ],
+            "isFromExtension": true,
+            "funcSelfKind": "NonMutating"
+          },
+          {
+            "kind": "Var",
+            "name": "adapterIntegrationType",
+            "printedName": "adapterIntegrationType",
+            "children": [
+              {
+                "kind": "TypeNominal",
+                "name": "TeadsAdapterIntegrationType",
+                "printedName": "TeadsSDK.TeadsAdapterIntegrationType",
+                "usr": "c:@M@TeadsSDK@objc(cs)TeadsAdapterIntegrationType"
+              }
+            ],
+            "declKind": "Var",
+            "usr": "s:19TeadsEquativAdapter0ab12InterstitialC0C22adapterIntegrationType0A3SDK0acfG0Cvp",
+            "mangledName": "$s19TeadsEquativAdapter0ab12InterstitialC0C22adapterIntegrationType0A3SDK0acfG0Cvp",
+            "moduleName": "TeadsEquativAdapter",
+            "declAttributes": [
+              "Final",
+              "AccessControl"
+            ],
+            "isFromExtension": true,
+            "spi_group_names": [
+              "Adapters"
+            ],
+            "accessors": [
+              {
+                "kind": "Accessor",
+                "name": "Get",
+                "printedName": "Get()",
+                "children": [
+                  {
+                    "kind": "TypeNominal",
+                    "name": "TeadsAdapterIntegrationType",
+                    "printedName": "TeadsSDK.TeadsAdapterIntegrationType",
+                    "usr": "c:@M@TeadsSDK@objc(cs)TeadsAdapterIntegrationType"
+                  }
+                ],
+                "declKind": "Accessor",
+                "usr": "s:19TeadsEquativAdapter0ab12InterstitialC0C22adapterIntegrationType0A3SDK0acfG0Cvg",
+                "mangledName": "$s19TeadsEquativAdapter0ab12InterstitialC0C22adapterIntegrationType0A3SDK0acfG0Cvg",
+                "moduleName": "TeadsEquativAdapter",
+                "declAttributes": [
+                  "Final"
+                ],
+                "isFromExtension": true,
+                "spi_group_names": [
+                  "Adapters"
+                ],
+                "accessorKind": "get"
+              }
+            ]
+          }
+        ],
+        "declKind": "Class",
+        "usr": "c:@M@TeadsEquativAdapter@objc(cs)TeadsEquativInterstitialAdapter",
+        "mangledName": "$s19TeadsEquativAdapter0ab12InterstitialC0C",
+        "moduleName": "TeadsEquativAdapter",
+        "objc_name": "TeadsEquativInterstitialAdapter",
+        "declAttributes": [
+          "Final",
+          "AccessControl",
+          "ObjC",
+          "RawDocComment"
+        ],
+        "superclassUsr": "c:objc(cs)NSObject",
+        "inheritsConvenienceInitializers": true,
+        "superclassNames": [
+          "ObjectiveC.NSObject"
+        ],
+        "conformances": [
+          {
+            "kind": "Conformance",
+            "name": "Copyable",
+            "printedName": "Copyable",
+            "usr": "s:s8CopyableP",
+            "mangledName": "$ss8CopyableP"
+          },
+          {
+            "kind": "Conformance",
+            "name": "Escapable",
+            "printedName": "Escapable",
+            "usr": "s:s9EscapableP",
+            "mangledName": "$ss9EscapableP"
+          },
+          {
+            "kind": "Conformance",
+            "name": "Equatable",
+            "printedName": "Equatable",
+            "usr": "s:SQ",
+            "mangledName": "$sSQ"
+          },
+          {
+            "kind": "Conformance",
+            "name": "Hashable",
+            "printedName": "Hashable",
+            "usr": "s:SH",
+            "mangledName": "$sSH"
+          },
+          {
+            "kind": "Conformance",
+            "name": "CVarArg",
+            "printedName": "CVarArg",
+            "usr": "s:s7CVarArgP",
+            "mangledName": "$ss7CVarArgP"
+          },
+          {
+            "kind": "Conformance",
+            "name": "_KeyValueCodingAndObservingPublishing",
+            "printedName": "_KeyValueCodingAndObservingPublishing",
+            "usr": "s:10Foundation37_KeyValueCodingAndObservingPublishingP",
+            "mangledName": "$s10Foundation37_KeyValueCodingAndObservingPublishingP"
+          },
+          {
+            "kind": "Conformance",
+            "name": "_KeyValueCodingAndObserving",
+            "printedName": "_KeyValueCodingAndObserving",
+            "usr": "s:10Foundation27_KeyValueCodingAndObservingP",
+            "mangledName": "$s10Foundation27_KeyValueCodingAndObservingP"
+          },
+          {
+            "kind": "Conformance",
+            "name": "CustomStringConvertible",
+            "printedName": "CustomStringConvertible",
+            "usr": "s:s23CustomStringConvertibleP",
+            "mangledName": "$ss23CustomStringConvertibleP"
+          },
+          {
+            "kind": "Conformance",
+            "name": "CustomDebugStringConvertible",
+            "printedName": "CustomDebugStringConvertible",
+            "usr": "s:s28CustomDebugStringConvertibleP",
+            "mangledName": "$ss28CustomDebugStringConvertibleP"
+          },
+          {
+            "kind": "Conformance",
+            "name": "TeadsFullScreenEventsDelegate",
+            "printedName": "TeadsFullScreenEventsDelegate",
+            "usr": "c:@M@TeadsSDK@objc(pl)TeadsFullScreenEventsDelegate",
+            "mangledName": "$s8TeadsSDK0A24FullScreenEventsDelegateP"
+          },
+          {
+            "kind": "Conformance",
+            "name": "TeadsAdPlacementEventsDelegate",
+            "printedName": "TeadsAdPlacementEventsDelegate",
+            "usr": "c:@M@TeadsSDK@objc(pl)TeadsAdPlacementEventsDelegate",
+            "mangledName": "$s8TeadsSDK0A25AdPlacementEventsDelegateP"
+          },
+          {
+            "kind": "Conformance",
+            "name": "AdapterIntegrationProviding",
+            "printedName": "AdapterIntegrationProviding",
+            "usr": "s:8TeadsSDK27AdapterIntegrationProvidingP",
+            "mangledName": "$s8TeadsSDK27AdapterIntegrationProvidingP"
+          }
+        ]
+      },
+      {
+        "kind": "Import",
+        "name": "Foundation",
+        "printedName": "Foundation",
+        "declKind": "Import",
+        "moduleName": "TeadsEquativAdapter",
+        "declAttributes": [
+          "RawDocComment"
+        ]
+      },
+      {
+        "kind": "Import",
+        "name": "TeadsSDK",
+        "printedName": "TeadsSDK",
+        "declKind": "Import",
+        "moduleName": "TeadsEquativAdapter",
+        "declAttributes": [
+          "SPIAccessControl"
+        ]
+      },
+      {
+        "kind": "Import",
+        "name": "UIKit",
+        "printedName": "UIKit",
+        "declKind": "Import",
+        "moduleName": "TeadsEquativAdapter",
+        "declAttributes": [
+          "RawDocComment"
+        ]
+      },
+      {
+        "kind": "Import",
+        "name": "TeadsSDK",
+        "printedName": "TeadsSDK",
+        "declKind": "Import",
+        "moduleName": "TeadsEquativAdapter",
+        "declAttributes": [
+          "RawDocComment"
+        ]
+      },
+      {
+        "kind": "Import",
+        "name": "UIKit",
+        "printedName": "UIKit",
+        "declKind": "Import",
+        "moduleName": "TeadsEquativAdapter"
+      },
+      {
+        "kind": "TypeDecl",
+        "name": "Helper",
+        "printedName": "Helper",
+        "children": [
+          {
+            "kind": "Function",
+            "name": "bannerSize",
+            "printedName": "bannerSize(for:)",
+            "children": [
+              {
+                "kind": "TypeNominal",
+                "name": "CGSize",
+                "printedName": "CoreFoundation.CGSize",
+                "usr": "c:@S@CGSize"
+              },
+              {
+                "kind": "TypeNominal",
+                "name": "CGFloat",
+                "printedName": "CoreGraphics.CGFloat",
+                "usr": "s:14CoreFoundation7CGFloatV"
+              }
+            ],
+            "declKind": "Func",
+            "usr": "s:19TeadsEquativAdapter6HelperO10bannerSize3forSo6CGSizeV14CoreFoundation7CGFloatV_tFZ",
+            "mangledName": "$s19TeadsEquativAdapter6HelperO10bannerSize3forSo6CGSizeV12CoreGraphics7CGFloatV_tFZ",
+            "moduleName": "TeadsEquativAdapter",
+            "static": true,
+            "declAttributes": [
+              "AccessControl"
+            ],
+            "funcSelfKind": "NonMutating"
+          }
+        ],
+        "declKind": "Enum",
+        "usr": "s:19TeadsEquativAdapter6HelperO",
+        "mangledName": "$s19TeadsEquativAdapter6HelperO",
+        "moduleName": "TeadsEquativAdapter",
+        "declAttributes": [
+          "AccessControl"
+        ],
+        "conformances": [
+          {
+            "kind": "Conformance",
+            "name": "Copyable",
+            "printedName": "Copyable",
+            "usr": "s:s8CopyableP",
+            "mangledName": "$ss8CopyableP"
+          },
+          {
+            "kind": "Conformance",
+            "name": "Escapable",
+            "printedName": "Escapable",
+            "usr": "s:s9EscapableP",
+            "mangledName": "$ss9EscapableP"
+          }
+        ]
+      },
+      {
+        "kind": "Import",
+        "name": "Foundation",
+        "printedName": "Foundation",
+        "declKind": "Import",
+        "moduleName": "TeadsEquativAdapter",
+        "declAttributes": [
+          "RawDocComment"
+        ]
+      },
+      {
+        "kind": "TypeDecl",
+        "name": "TeadsAdapterErrorCode",
+        "printedName": "TeadsAdapterErrorCode",
+        "children": [
+          {
+            "kind": "Var",
+            "name": "pidNotFound",
+            "printedName": "pidNotFound",
+            "children": [
+              {
+                "kind": "TypeFunc",
+                "name": "Function",
+                "printedName": "(TeadsEquativAdapter.TeadsAdapterErrorCode.Type) -> TeadsEquativAdapter.TeadsAdapterErrorCode",
+                "children": [
+                  {
+                    "kind": "TypeNominal",
+                    "name": "TeadsAdapterErrorCode",
+                    "printedName": "TeadsEquativAdapter.TeadsAdapterErrorCode",
+                    "usr": "s:19TeadsEquativAdapter0aC9ErrorCodeO"
+                  },
+                  {
+                    "kind": "TypeNominal",
+                    "name": "Metatype",
+                    "printedName": "TeadsEquativAdapter.TeadsAdapterErrorCode.Type",
+                    "children": [
+                      {
+                        "kind": "TypeNominal",
+                        "name": "TeadsAdapterErrorCode",
+                        "printedName": "TeadsEquativAdapter.TeadsAdapterErrorCode",
+                        "usr": "s:19TeadsEquativAdapter0aC9ErrorCodeO"
+                      }
+                    ]
+                  }
+                ]
+              }
+            ],
+            "declKind": "EnumElement",
+            "usr": "s:19TeadsEquativAdapter0aC9ErrorCodeO11pidNotFoundyA2CmF",
+            "mangledName": "$s19TeadsEquativAdapter0aC9ErrorCodeO11pidNotFoundyA2CmF",
+            "moduleName": "TeadsEquativAdapter"
+          },
+          {
+            "kind": "Var",
+            "name": "serverParameterError",
+            "printedName": "serverParameterError",
+            "children": [
+              {
+                "kind": "TypeFunc",
+                "name": "Function",
+                "printedName": "(TeadsEquativAdapter.TeadsAdapterErrorCode.Type) -> TeadsEquativAdapter.TeadsAdapterErrorCode",
+                "children": [
+                  {
+                    "kind": "TypeNominal",
+                    "name": "TeadsAdapterErrorCode",
+                    "printedName": "TeadsEquativAdapter.TeadsAdapterErrorCode",
+                    "usr": "s:19TeadsEquativAdapter0aC9ErrorCodeO"
+                  },
+                  {
+                    "kind": "TypeNominal",
+                    "name": "Metatype",
+                    "printedName": "TeadsEquativAdapter.TeadsAdapterErrorCode.Type",
+                    "children": [
+                      {
+                        "kind": "TypeNominal",
+                        "name": "TeadsAdapterErrorCode",
+                        "printedName": "TeadsEquativAdapter.TeadsAdapterErrorCode",
+                        "usr": "s:19TeadsEquativAdapter0aC9ErrorCodeO"
+                      }
+                    ]
+                  }
+                ]
+              }
+            ],
+            "declKind": "EnumElement",
+            "usr": "s:19TeadsEquativAdapter0aC9ErrorCodeO015serverParameterD0yA2CmF",
+            "mangledName": "$s19TeadsEquativAdapter0aC9ErrorCodeO015serverParameterD0yA2CmF",
+            "moduleName": "TeadsEquativAdapter"
+          },
+          {
+            "kind": "Var",
+            "name": "loadError",
+            "printedName": "loadError",
+            "children": [
+              {
+                "kind": "TypeFunc",
+                "name": "Function",
+                "printedName": "(TeadsEquativAdapter.TeadsAdapterErrorCode.Type) -> TeadsEquativAdapter.TeadsAdapterErrorCode",
+                "children": [
+                  {
+                    "kind": "TypeNominal",
+                    "name": "TeadsAdapterErrorCode",
+                    "printedName": "TeadsEquativAdapter.TeadsAdapterErrorCode",
+                    "usr": "s:19TeadsEquativAdapter0aC9ErrorCodeO"
+                  },
+                  {
+                    "kind": "TypeNominal",
+                    "name": "Metatype",
+                    "printedName": "TeadsEquativAdapter.TeadsAdapterErrorCode.Type",
+                    "children": [
+                      {
+                        "kind": "TypeNominal",
+                        "name": "TeadsAdapterErrorCode",
+                        "printedName": "TeadsEquativAdapter.TeadsAdapterErrorCode",
+                        "usr": "s:19TeadsEquativAdapter0aC9ErrorCodeO"
+                      }
+                    ]
+                  }
+                ]
+              }
+            ],
+            "declKind": "EnumElement",
+            "usr": "s:19TeadsEquativAdapter0aC9ErrorCodeO04loadD0yA2CmF",
+            "mangledName": "$s19TeadsEquativAdapter0aC9ErrorCodeO04loadD0yA2CmF",
+            "moduleName": "TeadsEquativAdapter"
+          },
+          {
+            "kind": "Constructor",
+            "name": "init",
+            "printedName": "init(rawValue:)",
+            "children": [
+              {
+                "kind": "TypeNominal",
+                "name": "Optional",
+                "printedName": "TeadsEquativAdapter.TeadsAdapterErrorCode?",
+                "children": [
+                  {
+                    "kind": "TypeNominal",
+                    "name": "TeadsAdapterErrorCode",
+                    "printedName": "TeadsEquativAdapter.TeadsAdapterErrorCode",
+                    "usr": "s:19TeadsEquativAdapter0aC9ErrorCodeO"
+                  }
+                ],
+                "usr": "s:Sq"
+              },
+              {
+                "kind": "TypeNominal",
+                "name": "Int",
+                "printedName": "Swift.Int",
+                "usr": "s:Si"
+              }
+            ],
+            "declKind": "Constructor",
+            "usr": "s:19TeadsEquativAdapter0aC9ErrorCodeO8rawValueACSgSi_tcfc",
+            "mangledName": "$s19TeadsEquativAdapter0aC9ErrorCodeO8rawValueACSgSi_tcfc",
+            "moduleName": "TeadsEquativAdapter",
+            "implicit": true,
+            "init_kind": "Designated"
+          },
+          {
+            "kind": "Var",
+            "name": "rawValue",
+            "printedName": "rawValue",
+            "children": [
+              {
+                "kind": "TypeNominal",
+                "name": "Int",
+                "printedName": "Swift.Int",
+                "usr": "s:Si"
+              }
+            ],
+            "declKind": "Var",
+            "usr": "s:19TeadsEquativAdapter0aC9ErrorCodeO8rawValueSivp",
+            "mangledName": "$s19TeadsEquativAdapter0aC9ErrorCodeO8rawValueSivp",
+            "moduleName": "TeadsEquativAdapter",
+            "implicit": true,
+            "accessors": [
+              {
+                "kind": "Accessor",
+                "name": "Get",
+                "printedName": "Get()",
+                "children": [
+                  {
+                    "kind": "TypeNominal",
+                    "name": "Int",
+                    "printedName": "Swift.Int",
+                    "usr": "s:Si"
+                  }
+                ],
+                "declKind": "Accessor",
+                "usr": "s:19TeadsEquativAdapter0aC9ErrorCodeO8rawValueSivg",
+                "mangledName": "$s19TeadsEquativAdapter0aC9ErrorCodeO8rawValueSivg",
+                "moduleName": "TeadsEquativAdapter",
+                "implicit": true,
+                "accessorKind": "get"
+              }
+            ]
+          },
+          {
+            "kind": "Var",
+            "name": "errorDomain",
+            "printedName": "errorDomain",
+            "children": [
+              {
+                "kind": "TypeNominal",
+                "name": "String",
+                "printedName": "Swift.String",
+                "usr": "s:SS"
+              }
+            ],
+            "declKind": "Var",
+            "usr": "s:19TeadsEquativAdapter0aC9ErrorCodeO11errorDomainSSvpZ",
+            "mangledName": "$s19TeadsEquativAdapter0aC9ErrorCodeO11errorDomainSSvpZ",
+            "moduleName": "TeadsEquativAdapter",
+            "static": true,
+            "declAttributes": [
+              "AccessControl"
+            ],
+            "isFromExtension": true,
+            "accessors": [
+              {
+                "kind": "Accessor",
+                "name": "Get",
+                "printedName": "Get()",
+                "children": [
+                  {
+                    "kind": "TypeNominal",
+                    "name": "String",
+                    "printedName": "Swift.String",
+                    "usr": "s:SS"
+                  }
+                ],
+                "declKind": "Accessor",
+                "usr": "s:19TeadsEquativAdapter0aC9ErrorCodeO11errorDomainSSvgZ",
+                "mangledName": "$s19TeadsEquativAdapter0aC9ErrorCodeO11errorDomainSSvgZ",
+                "moduleName": "TeadsEquativAdapter",
+                "static": true,
+                "isFromExtension": true,
+                "accessorKind": "get"
+              }
+            ]
+          },
+          {
+            "kind": "Var",
+            "name": "errorCode",
+            "printedName": "errorCode",
+            "children": [
+              {
+                "kind": "TypeNominal",
+                "name": "Int",
+                "printedName": "Swift.Int",
+                "usr": "s:Si"
+              }
+            ],
+            "declKind": "Var",
+            "usr": "s:19TeadsEquativAdapter0aC9ErrorCodeO05errorE0Sivp",
+            "mangledName": "$s19TeadsEquativAdapter0aC9ErrorCodeO05errorE0Sivp",
+            "moduleName": "TeadsEquativAdapter",
+            "declAttributes": [
+              "AccessControl"
+            ],
+            "isFromExtension": true,
+            "accessors": [
+              {
+                "kind": "Accessor",
+                "name": "Get",
+                "printedName": "Get()",
+                "children": [
+                  {
+                    "kind": "TypeNominal",
+                    "name": "Int",
+                    "printedName": "Swift.Int",
+                    "usr": "s:Si"
+                  }
+                ],
+                "declKind": "Accessor",
+                "usr": "s:19TeadsEquativAdapter0aC9ErrorCodeO05errorE0Sivg",
+                "mangledName": "$s19TeadsEquativAdapter0aC9ErrorCodeO05errorE0Sivg",
+                "moduleName": "TeadsEquativAdapter",
+                "isFromExtension": true,
+                "accessorKind": "get"
+              }
+            ]
+          },
+          {
+            "kind": "Var",
+            "name": "errorUserInfo",
+            "printedName": "errorUserInfo",
+            "children": [
+              {
+                "kind": "TypeNominal",
+                "name": "Dictionary",
+                "printedName": "[Swift.String : Any]",
+                "children": [
+                  {
+                    "kind": "TypeNominal",
+                    "name": "String",
+                    "printedName": "Swift.String",
+                    "usr": "s:SS"
+                  },
+                  {
+                    "kind": "TypeNominal",
+                    "name": "ProtocolComposition",
+                    "printedName": "Any"
+                  }
+                ],
+                "usr": "s:SD"
+              }
+            ],
+            "declKind": "Var",
+            "usr": "s:19TeadsEquativAdapter0aC9ErrorCodeO13errorUserInfoSDySSypGvp",
+            "mangledName": "$s19TeadsEquativAdapter0aC9ErrorCodeO13errorUserInfoSDySSypGvp",
+            "moduleName": "TeadsEquativAdapter",
+            "declAttributes": [
+              "AccessControl"
+            ],
+            "isFromExtension": true,
+            "accessors": [
+              {
+                "kind": "Accessor",
+                "name": "Get",
+                "printedName": "Get()",
+                "children": [
+                  {
+                    "kind": "TypeNominal",
+                    "name": "Dictionary",
+                    "printedName": "[Swift.String : Any]",
+                    "children": [
+                      {
+                        "kind": "TypeNominal",
+                        "name": "String",
+                        "printedName": "Swift.String",
+                        "usr": "s:SS"
+                      },
+                      {
+                        "kind": "TypeNominal",
+                        "name": "ProtocolComposition",
+                        "printedName": "Any"
+                      }
+                    ],
+                    "usr": "s:SD"
+                  }
+                ],
+                "declKind": "Accessor",
+                "usr": "s:19TeadsEquativAdapter0aC9ErrorCodeO13errorUserInfoSDySSypGvg",
+                "mangledName": "$s19TeadsEquativAdapter0aC9ErrorCodeO13errorUserInfoSDySSypGvg",
+                "moduleName": "TeadsEquativAdapter",
+                "isFromExtension": true,
+                "accessorKind": "get"
+              }
+            ]
+          }
+        ],
+        "declKind": "Enum",
+        "usr": "s:19TeadsEquativAdapter0aC9ErrorCodeO",
+        "mangledName": "$s19TeadsEquativAdapter0aC9ErrorCodeO",
+        "moduleName": "TeadsEquativAdapter",
+        "declAttributes": [
+          "AccessControl",
+          "RawDocComment"
+        ],
+        "enumRawTypeName": "Int",
+        "conformances": [
+          {
+            "kind": "Conformance",
+            "name": "Copyable",
+            "printedName": "Copyable",
+            "usr": "s:s8CopyableP",
+            "mangledName": "$ss8CopyableP"
+          },
+          {
+            "kind": "Conformance",
+            "name": "Escapable",
+            "printedName": "Escapable",
+            "usr": "s:s9EscapableP",
+            "mangledName": "$ss9EscapableP"
+          },
+          {
+            "kind": "Conformance",
+            "name": "Equatable",
+            "printedName": "Equatable",
+            "usr": "s:SQ",
+            "mangledName": "$sSQ"
+          },
+          {
+            "kind": "Conformance",
+            "name": "Hashable",
+            "printedName": "Hashable",
+            "usr": "s:SH",
+            "mangledName": "$sSH"
+          },
+          {
+            "kind": "Conformance",
+            "name": "RawRepresentable",
+            "printedName": "RawRepresentable",
+            "children": [
+              {
+                "kind": "TypeWitness",
+                "name": "RawValue",
+                "printedName": "RawValue",
+                "children": [
+                  {
+                    "kind": "TypeNominal",
+                    "name": "Int",
+                    "printedName": "Swift.Int",
+                    "usr": "s:Si"
+                  }
+                ]
+              }
+            ],
+            "usr": "s:SY",
+            "mangledName": "$sSY"
+          },
+          {
+            "kind": "Conformance",
+            "name": "CustomNSError",
+            "printedName": "CustomNSError",
+            "usr": "s:10Foundation13CustomNSErrorP",
+            "mangledName": "$s10Foundation13CustomNSErrorP"
+          },
+          {
+            "kind": "Conformance",
+            "name": "Error",
+            "printedName": "Error",
+            "usr": "s:s5ErrorP",
+            "mangledName": "$ss5ErrorP"
+          },
+          {
+            "kind": "Conformance",
+            "name": "Sendable",
+            "printedName": "Sendable",
+            "usr": "s:s8SendableP",
+            "mangledName": "$ss8SendableP"
+          },
+          {
+            "kind": "Conformance",
+            "name": "SendableMetatype",
+            "printedName": "SendableMetatype",
+            "usr": "s:s16SendableMetatypeP",
+            "mangledName": "$ss16SendableMetatypeP"
+          }
+        ]
+      },
+      {
+        "kind": "Import",
+        "name": "TeadsSDK",
+        "printedName": "TeadsSDK",
+        "declKind": "Import",
+        "moduleName": "TeadsEquativAdapter",
+        "declAttributes": [
+          "RawDocComment"
+        ]
+      },
+      {
+        "kind": "Import",
+        "name": "UIKit",
+        "printedName": "UIKit",
+        "declKind": "Import",
+        "moduleName": "TeadsEquativAdapter"
+      },
+      {
+        "kind": "Import",
+        "name": "Foundation",
+        "printedName": "Foundation",
+        "declKind": "Import",
+        "moduleName": "TeadsEquativAdapter",
+        "declAttributes": [
+          "RawDocComment"
+        ]
+      },
+      {
+        "kind": "Import",
+        "name": "Foundation",
+        "printedName": "Foundation",
+        "declKind": "Import",
+        "moduleName": "TeadsEquativAdapter",
+        "declAttributes": [
+          "RawDocComment"
+        ]
+      },
+      {
+        "kind": "TypeDecl",
+        "name": "TeadsInReadAdView",
+        "printedName": "TeadsInReadAdView",
+        "children": [
+          {
+            "kind": "Function",
+            "name": "updateHeight",
+            "printedName": "updateHeight(with:)",
+            "children": [
+              {
+                "kind": "TypeNominal",
+                "name": "Void",
+                "printedName": "()"
+              },
+              {
+                "kind": "TypeNominal",
+                "name": "TeadsAdRatio",
+                "printedName": "TeadsSDK.TeadsAdRatio",
+                "usr": "c:@M@TeadsSDK@objc(cs)TeadsAdRatio"
+              }
+            ],
+            "declKind": "Func",
+            "usr": "s:8TeadsSDK0A12InReadAdViewC0A14EquativAdapterE12updateHeight4withyAA0aE5RatioC_tF",
+            "mangledName": "$s8TeadsSDK0A12InReadAdViewC0A14EquativAdapterE12updateHeight4withyAA0aE5RatioC_tF",
+            "moduleName": "TeadsEquativAdapter",
+            "declAttributes": [
+              "Preconcurrency",
+              "Custom",
+              "Final"
+            ],
+            "isFromExtension": true,
+            "funcSelfKind": "NonMutating"
+          }
+        ],
+        "declKind": "Class",
+        "usr": "c:@M@TeadsSDK@objc(cs)TeadsInReadAdView",
+        "mangledName": "$s8TeadsSDK0A12InReadAdViewC",
+        "moduleName": "TeadsSDK",
+        "declAttributes": [
+          "Preconcurrency",
+          "Final",
+          "ObjC",
+          "Custom"
+        ],
+        "superclassUsr": "c:@M@TeadsSDK@objc(cs)TeadsAdView",
+        "isExternal": true,
+        "inheritsConvenienceInitializers": true,
+        "superclassNames": [
+          "TeadsSDK.TeadsAdView",
+          "UIKit.UIView",
+          "UIKit.UIResponder",
+          "ObjectiveC.NSObject"
+        ],
+        "conformances": [
+          {
+            "kind": "Conformance",
+            "name": "SendableMetatype",
+            "printedName": "SendableMetatype",
+            "usr": "s:s16SendableMetatypeP",
+            "mangledName": "$ss16SendableMetatypeP"
+          },
+          {
+            "kind": "Conformance",
+            "name": "Copyable",
+            "printedName": "Copyable",
+            "usr": "s:s8CopyableP",
+            "mangledName": "$ss8CopyableP"
+          },
+          {
+            "kind": "Conformance",
+            "name": "Escapable",
+            "printedName": "Escapable",
+            "usr": "s:s9EscapableP",
+            "mangledName": "$ss9EscapableP"
+          },
+          {
+            "kind": "Conformance",
+            "name": "Equatable",
+            "printedName": "Equatable",
+            "usr": "s:SQ",
+            "mangledName": "$sSQ"
+          },
+          {
+            "kind": "Conformance",
+            "name": "Hashable",
+            "printedName": "Hashable",
+            "usr": "s:SH",
+            "mangledName": "$sSH"
+          },
+          {
+            "kind": "Conformance",
+            "name": "CVarArg",
+            "printedName": "CVarArg",
+            "usr": "s:s7CVarArgP",
+            "mangledName": "$ss7CVarArgP"
+          },
+          {
+            "kind": "Conformance",
+            "name": "_KeyValueCodingAndObservingPublishing",
+            "printedName": "_KeyValueCodingAndObservingPublishing",
+            "usr": "s:10Foundation37_KeyValueCodingAndObservingPublishingP",
+            "mangledName": "$s10Foundation37_KeyValueCodingAndObservingPublishingP"
+          },
+          {
+            "kind": "Conformance",
+            "name": "_KeyValueCodingAndObserving",
+            "printedName": "_KeyValueCodingAndObserving",
+            "usr": "s:10Foundation27_KeyValueCodingAndObservingP",
+            "mangledName": "$s10Foundation27_KeyValueCodingAndObservingP"
+          },
+          {
+            "kind": "Conformance",
+            "name": "CustomStringConvertible",
+            "printedName": "CustomStringConvertible",
+            "usr": "s:s23CustomStringConvertibleP",
+            "mangledName": "$ss23CustomStringConvertibleP"
+          },
+          {
+            "kind": "Conformance",
+            "name": "CustomDebugStringConvertible",
+            "printedName": "CustomDebugStringConvertible",
+            "usr": "s:s28CustomDebugStringConvertibleP",
+            "mangledName": "$ss28CustomDebugStringConvertibleP"
+          },
+          {
+            "kind": "Conformance",
+            "name": "UITraitChangeObservable",
+            "printedName": "UITraitChangeObservable",
+            "usr": "s:5UIKit23UITraitChangeObservableP",
+            "mangledName": "$s5UIKit23UITraitChangeObservableP"
+          },
+          {
+            "kind": "Conformance",
+            "name": "__DefaultCustomPlaygroundQuickLookable",
+            "printedName": "__DefaultCustomPlaygroundQuickLookable",
+            "usr": "s:s38__DefaultCustomPlaygroundQuickLookableP",
+            "mangledName": "$ss38__DefaultCustomPlaygroundQuickLookableP"
+          }
+        ]
+      }
+    ],
+    "json_format_version": 8
+  },
+  "ConstValues": [
+    {
+      "filePath": "\/Users\/runner\/work\/service-inapp-sdk-ios\/service-inapp-sdk-ios\/MediationAdapters\/MediationAdapters\/TeadsEquativAdapter\/TeadsEquativAdapterHelper.swift",
+      "kind": "StringLiteral",
+      "offset": 398,
+      "length": 7,
+      "value": "\"Teads\""
+    },
+    {
+      "filePath": "\/Users\/runner\/work\/service-inapp-sdk-ios\/service-inapp-sdk-ios\/MediationAdapters\/MediationAdapters\/Common\/TeadsAdapterErrorCode.swift",
+      "kind": "IntegerLiteral",
+      "offset": 260,
+      "length": 20,
+      "value": "1"
+    },
+    {
+      "filePath": "\/Users\/runner\/work\/service-inapp-sdk-ios\/service-inapp-sdk-ios\/MediationAdapters\/MediationAdapters\/Common\/TeadsAdapterErrorCode.swift",
+      "kind": "IntegerLiteral",
+      "offset": 290,
+      "length": 9,
+      "value": "2"
+    }
+  ]
+}
