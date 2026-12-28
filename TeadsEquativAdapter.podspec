@@ -1,7 +1,7 @@
 Pod::Spec.new do |s|
 
     s.name                      = 'TeadsEquativAdapter'
-    s.version                   = '6.3.0'
+    s.version                   = '6.3.1'
     s.summary                   = "Equativ Display SDK 8 Adapter for Teads' iOS SDK"
     s.module_name               = 'TeadsEquativAdapter'
     s.description               = <<-DESC

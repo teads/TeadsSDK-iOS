@@ -1,7 +1,7 @@
 Pod::Spec.new do |s|
 
     s.name                      = 'TeadsSASAdapter'
-    s.version                   = '6.3.0'
+    s.version                   = '6.3.1'
     s.summary                   = "[DEPRECATED] Smart Display SDK 7 Adapter for Teads' iOS SDK - use TeadsEquativAdapter"
     s.module_name               = 'TeadsSASAdapter'
     s.deprecated                = true
