@@ -10,7 +10,7 @@
 		</data>
 		<key>ios-arm64/TeadsSDK.framework/Headers/TeadsSDK-Swift.h</key>
 		<data>
-		WFiRduItVkf8lYfOm1WPn8EmIFo=
+		mzVtS0XvWCAY58US4LJ+w8Kq89A=
 		</data>
 		<key>ios-arm64/TeadsSDK.framework/Headers/TeadsSDK.h</key>
 		<data>
@@ -18,23 +18,23 @@
 		</data>
 		<key>ios-arm64/TeadsSDK.framework/Info.plist</key>
 		<data>
-		TihbdqHHQIblfF3M4wkYmgjsMME=
+		825vQaxVfRtADR2J0RyoxSCltRQ=
 		</data>
 		<key>ios-arm64/TeadsSDK.framework/Modules/TeadsSDK.swiftmodule/arm64-apple-ios.abi.json</key>
 		<data>
-		i7H4txtOzwXPcCbKqnnwAsKRjYM=
+		TSLldAPexuA4pcowM5bFjv1MXj0=
 		</data>
 		<key>ios-arm64/TeadsSDK.framework/Modules/TeadsSDK.swiftmodule/arm64-apple-ios.private.swiftinterface</key>
 		<data>
-		1booWkVOdL/oNf9DM+IYYZ0menc=
+		pIyQ2IDfb4PxPKuC34PeS+IN3XM=
 		</data>
 		<key>ios-arm64/TeadsSDK.framework/Modules/TeadsSDK.swiftmodule/arm64-apple-ios.swiftdoc</key>
 		<data>
-		MaktCmuMy+iYYlBNcy9DG16zpqs=
+		UakBpbsphwHmLF1kz7bdXQu2NOc=
 		</data>
 		<key>ios-arm64/TeadsSDK.framework/Modules/TeadsSDK.swiftmodule/arm64-apple-ios.swiftinterface</key>
 		<data>
-		2vSp0sw96ma19LihSD0Or/W4gGs=
+		vRYnlCNjmr3pOa5fpv5jtda7Drc=
 		</data>
 		<key>ios-arm64/TeadsSDK.framework/Modules/module.modulemap</key>
 		<data>
@@ -46,11 +46,11 @@
 		</data>
 		<key>ios-arm64/TeadsSDK.framework/TeadsSDK</key>
 		<data>
-		9WT1oPobSEOP5FLWwPOjPoQCXYQ=
+		77/dOH7Ln29sjhA1I/yXgHt4sk4=
 		</data>
 		<key>ios-arm64/TeadsSDK.framework/lib-js.tar</key>
 		<data>
-		xRhGNl3ezt/ZE1RbPt02jLZ52YM=
+		PqEOQjos3OgfcIn3ztR6Ly8Vbdc=
 		</data>
 		<key>ios-arm64/TeadsSDK.framework/omid-session-client-v1.js</key>
 		<data>
@@ -70,7 +70,7 @@
 		</data>
 		<key>ios-arm64_x86_64-simulator/TeadsSDK.framework/Headers/TeadsSDK-Swift.h</key>
 		<data>
-		SGqlQW+emQcWIM3Vr8IDc9kcFQk=
+		IINMimsuPNHOuxh5IXe7ko5lOMA=
 		</data>
 		<key>ios-arm64_x86_64-simulator/TeadsSDK.framework/Headers/TeadsSDK.h</key>
 		<data>
@@ -78,39 +78,39 @@
 		</data>
 		<key>ios-arm64_x86_64-simulator/TeadsSDK.framework/Info.plist</key>
 		<data>
-		sUfCZMm4mko5XlavEMcpJFiB278=
+		CxL4Wbp9P9Fe1OPFiukdE4mbhog=
 		</data>
 		<key>ios-arm64_x86_64-simulator/TeadsSDK.framework/Modules/TeadsSDK.swiftmodule/arm64-apple-ios-simulator.abi.json</key>
 		<data>
-		y7GB9conRGtnqwkfROn6d0pAsYY=
+		es5z3OEaySrxXNAdgUtYCrNuXy0=
 		</data>
 		<key>ios-arm64_x86_64-simulator/TeadsSDK.framework/Modules/TeadsSDK.swiftmodule/arm64-apple-ios-simulator.private.swiftinterface</key>
 		<data>
-		4q/PnrOuYEgwDX399xszNdeAaZg=
+		lWHzoeAY2BU8MBuY++wV7q832pE=
 		</data>
 		<key>ios-arm64_x86_64-simulator/TeadsSDK.framework/Modules/TeadsSDK.swiftmodule/arm64-apple-ios-simulator.swiftdoc</key>
 		<data>
-		XzVac8AuPFgz5Gar2US6/ONCWX4=
+		XGvP5nnwcKIGvfJttzyzO/0PaMo=
 		</data>
 		<key>ios-arm64_x86_64-simulator/TeadsSDK.framework/Modules/TeadsSDK.swiftmodule/arm64-apple-ios-simulator.swiftinterface</key>
 		<data>
-		+V+BdEUpSswiEG3AlBlvxSUrut0=
+		tPjw2O9BJeZYpnFmdQbfu0wnJgQ=
 		</data>
 		<key>ios-arm64_x86_64-simulator/TeadsSDK.framework/Modules/TeadsSDK.swiftmodule/x86_64-apple-ios-simulator.abi.json</key>
 		<data>
-		y7GB9conRGtnqwkfROn6d0pAsYY=
+		es5z3OEaySrxXNAdgUtYCrNuXy0=
 		</data>
 		<key>ios-arm64_x86_64-simulator/TeadsSDK.framework/Modules/TeadsSDK.swiftmodule/x86_64-apple-ios-simulator.private.swiftinterface</key>
 		<data>
-		xfKUFsRXWP5rMSw95MVVQmkxtww=
+		RjynSq5wGq1NqEJ7diO9B5kGedM=
 		</data>
 		<key>ios-arm64_x86_64-simulator/TeadsSDK.framework/Modules/TeadsSDK.swiftmodule/x86_64-apple-ios-simulator.swiftdoc</key>
 		<data>
-		/QgrQ9EfSZElALvmYyVFGGJeyEc=
+		zE4/+7NXPMH4AvJyiOuH9xh3GZg=
 		</data>
 		<key>ios-arm64_x86_64-simulator/TeadsSDK.framework/Modules/TeadsSDK.swiftmodule/x86_64-apple-ios-simulator.swiftinterface</key>
 		<data>
-		VINUDt6rGZgqVDSenwsN+Q/i+vc=
+		drKo8FYVYH4uo8q6tm1NcLPoSR0=
 		</data>
 		<key>ios-arm64_x86_64-simulator/TeadsSDK.framework/Modules/module.modulemap</key>
 		<data>
@@ -122,15 +122,15 @@
 		</data>
 		<key>ios-arm64_x86_64-simulator/TeadsSDK.framework/TeadsSDK</key>
 		<data>
-		sprBn8xz57dMQXgb8yhCA88C1ak=
+		ZuE8M6Zrg+mMR7fu/iCbNHcSh5E=
 		</data>
 		<key>ios-arm64_x86_64-simulator/TeadsSDK.framework/_CodeSignature/CodeResources</key>
 		<data>
-		SNOPvXHD/AAVoyGsr/trSsvgUDQ=
+		KFXze0pdK49B7oxpZgsF+8+NNRE=
 		</data>
 		<key>ios-arm64_x86_64-simulator/TeadsSDK.framework/lib-js.tar</key>
 		<data>
-		xRhGNl3ezt/ZE1RbPt02jLZ52YM=
+		PqEOQjos3OgfcIn3ztR6Ly8Vbdc=
 		</data>
 		<key>ios-arm64_x86_64-simulator/TeadsSDK.framework/omid-session-client-v1.js</key>
 		<data>
@@ -158,7 +158,7 @@
 		<dict>
 			<key>hash2</key>
 			<data>
-			btJOJbtgN51xwLV1AGhG7yVWl0Bu/SDxENRCkb/Hxbg=
+			Wp+1IyMDjZtXepQ9BBHeDiBh5bg7nCP/ot92AVWFogo=
 			</data>
 		</dict>
 		<key>ios-arm64/TeadsSDK.framework/Headers/TeadsSDK.h</key>
@@ -172,35 +172,35 @@
 		<dict>
 			<key>hash2</key>
 			<data>
-			ry+ZkLIjKDjyNewFfBqL+VwNdmYgaGTCckbsHp7OFuk=
+			Dlupus5RoAYIXppoyMqNoeswDMbCiO5eO1qLF1RMl3o=
 			</data>
 		</dict>
 		<key>ios-arm64/TeadsSDK.framework/Modules/TeadsSDK.swiftmodule/arm64-apple-ios.abi.json</key>
 		<dict>
 			<key>hash2</key>
 			<data>
-			LIYRI/kTiWhB+7eylCGFhFdJRogf9JSIRn+gBiSf9TQ=
+			oJ384yDr/44as59E29lYWQ0edaI/wxOSsrRz27bAg6s=
 			</data>
 		</dict>
 		<key>ios-arm64/TeadsSDK.framework/Modules/TeadsSDK.swiftmodule/arm64-apple-ios.private.swiftinterface</key>
 		<dict>
 			<key>hash2</key>
 			<data>
-			BAlPmzsOjU0y2jkAeJZWy94ma1qjuXGVI3kHRf+Bk0Q=
+			VCXNhePKzem0/deUf3oyNSIcJsw0+KAbbuqoBhAz+3E=
 			</data>
 		</dict>
 		<key>ios-arm64/TeadsSDK.framework/Modules/TeadsSDK.swiftmodule/arm64-apple-ios.swiftdoc</key>
 		<dict>
 			<key>hash2</key>
 			<data>
-			50oTZfvjlmjSvAdGYtPG50PioA/9E02lNpZxXQ/1VIU=
+			ojXRyrK2Iv0pvDGXXWBaPMJLZMGplczfqvPMq8zileQ=
 			</data>
 		</dict>
 		<key>ios-arm64/TeadsSDK.framework/Modules/TeadsSDK.swiftmodule/arm64-apple-ios.swiftinterface</key>
 		<dict>
 			<key>hash2</key>
 			<data>
-			ZGLMCSkc+ygUTONENAbeRIrJ2EgfNSqYeJKtngpx0B8=
+			jVmrW8ALiR30kN62rqWbsaDrUv6RbAh8peQkr+5+OXk=
 			</data>
 		</dict>
 		<key>ios-arm64/TeadsSDK.framework/Modules/module.modulemap</key>
@@ -221,14 +221,14 @@
 		<dict>
 			<key>hash2</key>
 			<data>
-			jYLjG1+4p+xY8EstJfyIcyOL4Tcu3evcx96qTLwEHJk=
+			v+yclQxFRtf1iOgUNSsBZ5eDBG/W+xzpBX/d3MPh/c0=
 			</data>
 		</dict>
 		<key>ios-arm64/TeadsSDK.framework/lib-js.tar</key>
 		<dict>
 			<key>hash2</key>
 			<data>
-			GzPDG6fU7eQQ1DiB+p50gIN/OO6idATYYxmqMQYdvRE=
+			kF6SN2Yso5BU4GccYeFXNNEoGhRFNZFAS1bLfObyO8I=
 			</data>
 		</dict>
 		<key>ios-arm64/TeadsSDK.framework/omid-session-client-v1.js</key>
@@ -263,7 +263,7 @@
 		<dict>
 			<key>hash2</key>
 			<data>
-			3a/LUx/Mm2zMC0TJ/eeVHATxm3zX4tQ/fUj8aaQ/fM4=
+			242gp5FtOkWec7DKoHlCRYzT3Nz3qjy8kisW6IxdVaA=
 			</data>
 		</dict>
 		<key>ios-arm64_x86_64-simulator/TeadsSDK.framework/Headers/TeadsSDK.h</key>
@@ -277,63 +277,63 @@
 		<dict>
 			<key>hash2</key>
 			<data>
-			shVYLGk/rRBnqJMQbQkiQ56tIz/G5EOAocdXavRJNJ0=
+			s4haOm4OfTD9O8VIIzjWZ+qI8UbvnpEYcTSwRM3Pd/I=
 			</data>
 		</dict>
 		<key>ios-arm64_x86_64-simulator/TeadsSDK.framework/Modules/TeadsSDK.swiftmodule/arm64-apple-ios-simulator.abi.json</key>
 		<dict>
 			<key>hash2</key>
 			<data>
-			ZCk4ils7YnOD1A7eKxt/Cp9qOCGL/6xcE12/EOjakmA=
+			DSdi4xhWV8fVV7d2t1xx+ECeAG7H/ygDpj6Nl19lNmY=
 			</data>
 		</dict>
 		<key>ios-arm64_x86_64-simulator/TeadsSDK.framework/Modules/TeadsSDK.swiftmodule/arm64-apple-ios-simulator.private.swiftinterface</key>
 		<dict>
 			<key>hash2</key>
 			<data>
-			FIAANpWt8dghsSFjP0VlUCaMUtIhsa9H8LcGsGcc9I8=
+			FYW6Z+L1VFsyFnJ3LiCVYKRvFi7HmD1vX4eS2C1vcKo=
 			</data>
 		</dict>
 		<key>ios-arm64_x86_64-simulator/TeadsSDK.framework/Modules/TeadsSDK.swiftmodule/arm64-apple-ios-simulator.swiftdoc</key>
 		<dict>
 			<key>hash2</key>
 			<data>
-			5lIRCYPdwabMFyvd5LGzGfUVdyhxYpsnkODfDeB2zz4=
+			YzOhWsyG0kSsxv3tUOOh2+e6J4xOYsjlD/c4idWaA0E=
 			</data>
 		</dict>
 		<key>ios-arm64_x86_64-simulator/TeadsSDK.framework/Modules/TeadsSDK.swiftmodule/arm64-apple-ios-simulator.swiftinterface</key>
 		<dict>
 			<key>hash2</key>
 			<data>
-			qLI4WbBMLvyqkS0pBv1+bFSN6rpyAsMzWrRzI8iw8vg=
+			m1urFdv7o5Of9ljoDks/Zix/pFGldyHwnmrTLlZxGjs=
 			</data>
 		</dict>
 		<key>ios-arm64_x86_64-simulator/TeadsSDK.framework/Modules/TeadsSDK.swiftmodule/x86_64-apple-ios-simulator.abi.json</key>
 		<dict>
 			<key>hash2</key>
 			<data>
-			ZCk4ils7YnOD1A7eKxt/Cp9qOCGL/6xcE12/EOjakmA=
+			DSdi4xhWV8fVV7d2t1xx+ECeAG7H/ygDpj6Nl19lNmY=
 			</data>
 		</dict>
 		<key>ios-arm64_x86_64-simulator/TeadsSDK.framework/Modules/TeadsSDK.swiftmodule/x86_64-apple-ios-simulator.private.swiftinterface</key>
 		<dict>
 			<key>hash2</key>
 			<data>
-			o1EF0lvpATHssJprV9vB9r2NL6Nos4dyzILQrUPtfEI=
+			vTC5mNgCySEtNgVSgp1Prmi/hfTWvDuz+AiKLiJXc88=
 			</data>
 		</dict>
 		<key>ios-arm64_x86_64-simulator/TeadsSDK.framework/Modules/TeadsSDK.swiftmodule/x86_64-apple-ios-simulator.swiftdoc</key>
 		<dict>
 			<key>hash2</key>
 			<data>
-			tedVMnQR1wM+W7Zu2HFBgUR402e3X0M+c/ucCzqfOTE=
+			Hn5Ksh+5sOEShmq3rO/bPpYNqcgjr8NsZ8nSCYh8snw=
 			</data>
 		</dict>
 		<key>ios-arm64_x86_64-simulator/TeadsSDK.framework/Modules/TeadsSDK.swiftmodule/x86_64-apple-ios-simulator.swiftinterface</key>
 		<dict>
 			<key>hash2</key>
 			<data>
-			aDqwAqFavml0lApj3bBECwz0MdrB/cF0se6+qVAhVp4=
+			uZv/z4Y3uJw060KDwsNFGXaeNV986z+5GCiZLdZJiG8=
 			</data>
 		</dict>
 		<key>ios-arm64_x86_64-simulator/TeadsSDK.framework/Modules/module.modulemap</key>
@@ -354,21 +354,21 @@
 		<dict>
 			<key>hash2</key>
 			<data>
-			UgL/P7lBs3E0Cxt710xGxewQjI6l/Bc0eXhicnpnYcE=
+			UCmw9UhGSSWdvqlwWhuXxuWtledCglKukaNJdgQWztQ=
 			</data>
 		</dict>
 		<key>ios-arm64_x86_64-simulator/TeadsSDK.framework/_CodeSignature/CodeResources</key>
 		<dict>
 			<key>hash2</key>
 			<data>
-			ZziH331lPVDPSe1w6MAphWBwApAe1SZdWSiQxINi36w=
+			RgSxeSJBlOzMYPjDWBiVmir5RXN9D45vSjZujv7AO0I=
 			</data>
 		</dict>
 		<key>ios-arm64_x86_64-simulator/TeadsSDK.framework/lib-js.tar</key>
 		<dict>
 			<key>hash2</key>
 			<data>
-			GzPDG6fU7eQQ1DiB+p50gIN/OO6idATYYxmqMQYdvRE=
+			kF6SN2Yso5BU4GccYeFXNNEoGhRFNZFAS1bLfObyO8I=
 			</data>
 		</dict>
 		<key>ios-arm64_x86_64-simulator/TeadsSDK.framework/omid-session-client-v1.js</key>

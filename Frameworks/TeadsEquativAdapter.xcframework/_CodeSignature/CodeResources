@@ -10,7 +10,7 @@
 		</data>
 		<key>ios-arm64/TeadsEquativAdapter.framework/Info.plist</key>
 		<data>
-		oIN5/ysHm0ykQoa5zVfPAjFMYBA=
+		WyqpSjtOmrCArWI5l4oHaJgnJe4=
 		</data>
 		<key>ios-arm64/TeadsEquativAdapter.framework/Modules/TeadsEquativAdapter.swiftmodule/arm64-apple-ios.abi.json</key>
 		<data>
@@ -42,7 +42,7 @@
 		</data>
 		<key>ios-arm64_x86_64-simulator/TeadsEquativAdapter.framework/Info.plist</key>
 		<data>
-		H1iinjklJfK501El2QGQHcaLIPc=
+		DpI/PnsuQNVRSqFLgbS8sZxYS9A=
 		</data>
 		<key>ios-arm64_x86_64-simulator/TeadsEquativAdapter.framework/Modules/TeadsEquativAdapter.swiftmodule/arm64-apple-ios-simulator.abi.json</key>
 		<data>
@@ -98,7 +98,7 @@
 		<dict>
 			<key>hash2</key>
 			<data>
-			tEU20h0FRk6AC1x/6h0B6QKeQLO0SYcRzfuwphrvRCU=
+			pJt/bQyREcbA2aDpqjbTGisOSMEeDW5S65TV3iaIi9U=
 			</data>
 		</dict>
 		<key>ios-arm64/TeadsEquativAdapter.framework/Modules/TeadsEquativAdapter.swiftmodule/arm64-apple-ios.abi.json</key>
@@ -154,7 +154,7 @@
 		<dict>
 			<key>hash2</key>
 			<data>
-			RqKytXDRkH20afwTu3882wWy6y6EiWQA6jPXBkZHTYU=
+			j9fOPiIxsCHZP8M9Zu9dmk2Udy0EJExap5ZJyHZsT+c=
 			</data>
 		</dict>
 		<key>ios-arm64_x86_64-simulator/TeadsEquativAdapter.framework/Modules/TeadsEquativAdapter.swiftmodule/arm64-apple-ios-simulator.abi.json</key>

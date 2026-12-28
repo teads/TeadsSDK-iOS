@@ -90,15 +90,17 @@ import _SwiftConcurrencyShims
   @objc final public let width: Swift.Int
   @objc final public let height: Swift.Int
   @objc final public let url: Foundation.URL?
-  @objc deinit
   required public init(from decoder: any Swift.Decoder) throws
+  @objc deinit
 }
 @objc @_hasMissingDesignatedInitializers @objcMembers public class OBRecommendation : ObjectiveC.NSObject, Swift.Decodable {
   @objc public var url: Swift.String?
   @objc public var origUrl: Swift.String?
   @objc public var content: Swift.String?
   @objc public var source: Swift.String?
+  @objc public var sourceDisplayName: Swift.String?
   @objc public var image: TeadsSDK.OBImageInfo?
+  @objc public var logo: TeadsSDK.OBImageInfo?
   @objc public var position: Swift.String?
   @objc public var author: Swift.String?
   @objc public var publishDate: Foundation.Date?
@@ -124,6 +126,8 @@ import _SwiftConcurrencyShims
   @objc final public let settings: [Swift.String : Any]
   @objc final public let viewabilityActions: TeadsSDK.OBViewabilityActions?
   @objc final public let recommendations: [TeadsSDK.OBRecommendation]
+  @objc final public let totalCount: Swift.Int
+  @objc final public let count: Swift.Int
   @objc public var error: TeadsSDK.OBError?
   required public init(from decoder: any Swift.Decoder) throws
   @objc deinit
@@ -133,6 +137,663 @@ import _SwiftConcurrencyShims
   @objc final public let reportViewed: Swift.String?
   required public init(from decoder: any Swift.Decoder) throws
   @objc deinit
+}
+public protocol DarkModeTogglable {
+  func toggleDarkMode(_ darkMode: Swift.Bool)
+}
+public struct TeadsAdPlacementBannerConfig {
+  public let articleUrl: Foundation.URL
+  public let widgetId: Swift.String
+  public let installationKey: Swift.String
+  public let widgetIndex: Swift.Int
+  public let userId: Swift.String?
+  public let darkMode: Swift.Bool
+  public let extId: Swift.String?
+  public let extSecondaryId: Swift.String?
+  public let obPubImp: Swift.String?
+  public let floorPrice: Swift.Double?
+  #if compiler(>=5.3) && $NonescapableTypes
+  public init(articleUrl: Foundation.URL, widgetId: Swift.String, installationKey: Swift.String, widgetIndex: Swift.Int = 0, userId: Swift.String? = nil, darkMode: Swift.Bool = false, extId: Swift.String? = nil, extSecondaryId: Swift.String? = nil, obPubImp: Swift.String? = nil, floorPrice: Swift.Double? = nil)
+  #endif
+}
+public struct TeadsAdPlacementFeedConfig {
+  public let articleUrl: Foundation.URL
+  public let widgetId: Swift.String
+  public let installationKey: Swift.String
+  public let widgetIndex: Swift.Int
+  public let userId: Swift.String?
+  public let darkMode: Swift.Bool
+  public let extId: Swift.String?
+  public let extSecondaryId: Swift.String?
+  public let obPubImp: Swift.String?
+  public let floorPrice: Swift.Double?
+  public let platformConfig: TeadsSDK.TeadsAdPlacementFeedPlatformConfig?
+  #if compiler(>=5.3) && $NonescapableTypes
+  public init(articleUrl: Foundation.URL, widgetId: Swift.String, installationKey: Swift.String, widgetIndex: Swift.Int, userId: Swift.String? = nil, darkMode: Swift.Bool = false, extId: Swift.String? = nil, extSecondaryId: Swift.String? = nil, obPubImp: Swift.String? = nil, floorPrice: Swift.Double? = nil, platformConfig: TeadsSDK.TeadsAdPlacementFeedPlatformConfig? = nil)
+  #endif
+}
+public struct TeadsAdPlacementFeedPlatformConfig {
+  public let bundleUrl: Swift.String?
+  public let portalUrl: Swift.String?
+  public let contentUrl: Swift.String?
+  public let lang: Swift.String?
+  public let psub: Swift.String?
+  #if compiler(>=5.3) && $NonescapableTypes
+  public init(bundleUrl: Swift.String? = nil, portalUrl: Swift.String? = nil, contentUrl: Swift.String? = nil, lang: Swift.String? = nil, psub: Swift.String? = nil)
+  #endif
+}
+public struct TeadsAdPlacementInterstitialConfig {
+  public let articleUrl: Foundation.URL
+  public let widgetId: Swift.String
+  public let installationKey: Swift.String
+  public let floorPrice: Swift.Double?
+  #if compiler(>=5.3) && $NonescapableTypes
+  public init(articleUrl: Foundation.URL, widgetId: Swift.String, installationKey: Swift.String, floorPrice: Swift.Double? = nil)
+  #endif
+}
+public struct TeadsAdPlacementMediaConfig {
+  public let pid: Swift.Int
+  public let articleUrl: Foundation.URL?
+  public let adUnitId: Swift.String?
+  public let integrationType: Swift.String?
+  public let enableValidationMode: Swift.Bool
+  public let disableAudioSessionManagement: Swift.Bool
+  #if compiler(>=5.3) && $NonescapableTypes
+  public init(pid: Swift.Int, articleUrl: Foundation.URL? = nil, adUnitId: Swift.String? = nil, integrationType: Swift.String? = nil, enableValidationMode: Swift.Bool = false, disableAudioSessionManagement: Swift.Bool = false)
+  #endif
+}
+public protocol TeadsAdPlacementRecommendationsConfig {
+  var widgetId: Swift.String { get }
+  var widgetIndex: Swift.Int { get }
+}
+public struct TeadsAdPlacementRecommendationsURLConfig : TeadsSDK.TeadsAdPlacementRecommendationsConfig {
+  public let articleUrl: Foundation.URL
+  public let widgetId: Swift.String
+  public let widgetIndex: Swift.Int
+  public let externalID: Swift.String?
+  public let obPubImp: Swift.String?
+  public let externalSecondaryID: Swift.String?
+  #if compiler(>=5.3) && $NonescapableTypes
+  public init(articleUrl: Foundation.URL, widgetId: Swift.String, widgetIndex: Swift.Int = 0, externalID: Swift.String? = nil, obPubImp: Swift.String? = nil, externalSecondaryID: Swift.String? = nil)
+  #endif
+}
+public struct TeadsAdPlacementRecommendationsPlatformConfig : TeadsSDK.TeadsAdPlacementRecommendationsConfig {
+  public let widgetId: Swift.String
+  public let widgetIndex: Swift.Int
+  public let contentUrl: Swift.String?
+  public let portalUrl: Swift.String?
+  public let bundleUrl: Swift.String?
+  public let lang: Swift.String?
+  public let psub: Swift.String?
+  public let obPubImp: Swift.String?
+  public let externalID: Swift.String?
+  public let externalSecondaryID: Swift.String?
+  #if compiler(>=5.3) && $NonescapableTypes
+  public init(widgetId: Swift.String, widgetIndex: Swift.Int = 0, contentUrl: Swift.String? = nil, portalUrl: Swift.String? = nil, bundleUrl: Swift.String? = nil, lang: Swift.String? = nil, psub: Swift.String? = nil, obPubImp: Swift.String? = nil, externalID: Swift.String? = nil, externalSecondaryID: Swift.String? = nil)
+  #endif
+}
+@objc public protocol TeadsAdPlacementEventsDelegate : ObjectiveC.NSObjectProtocol {
+  #if compiler(>=5.3) && $NonescapableTypes
+  @objc func adPlacement(_ placement: (any TeadsSDK.TeadsAdPlacementIdentifiable)?, didEmitEvent event: TeadsSDK.TeadsAdPlacementEventName, data: [Swift.String : Any]?)
+  #endif
+}
+@objc public protocol TeadsAdPlacementIdentifiable {
+  @objc var placementId: Swift.String { get }
+  @objc var placementType: TeadsSDK.TeadsAdPlacementType { get }
+}
+public protocol TeadsAdPlacementProtocol {
+  associatedtype PlacementResult
+  associatedtype Config
+  #if compiler(>=5.3) && $NonescapableTypes
+  init(_ config: Self.Config, delegate: (any TeadsSDK.TeadsAdPlacementEventsDelegate)?)
+  #endif
+  func loadAd() throws -> Self.PlacementResult
+}
+@objc public enum TeadsFullScreenEventName : Swift.Int, Swift.CaseIterable {
+  case willPresent
+  case presented
+  case willDismiss
+  case dismissed
+  public var description: Swift.String {
+    get
+  }
+  public var identifier: Swift.String {
+    get
+  }
+  #if compiler(>=5.3) && $NonescapableTypes
+  public init?(rawValue: Swift.Int)
+  #endif
+  public typealias AllCases = [TeadsSDK.TeadsFullScreenEventName]
+  public typealias RawValue = Swift.Int
+  nonisolated public static var allCases: [TeadsSDK.TeadsFullScreenEventName] {
+    get
+  }
+  public var rawValue: Swift.Int {
+    get
+  }
+}
+@objc public protocol TeadsFullScreenEventsDelegate : TeadsSDK.TeadsAdPlacementEventsDelegate {
+  #if compiler(>=5.3) && $NonescapableTypes
+  @objc func fullScreenPlacement(_ placement: (any TeadsSDK.TeadsAdPlacementIdentifiable)?, didEmitEvent event: TeadsSDK.TeadsFullScreenEventName, data: [Swift.String : Any]?)
+  #endif
+}
+public protocol TeadsUIViewPlacement : TeadsSDK.TeadsAdPlacementProtocol {
+  associatedtype ViewType : UIKit.UIView
+  var uiViewResult: Self.ViewType { get throws }
+}
+extension TeadsSDK.TeadsUIViewPlacement where Self.PlacementResult == Self.ViewType {
+  public var uiViewResult: Self.PlacementResult {
+    get throws
+  }
+}
+@_hasMissingDesignatedInitializers @objc public class TeadsAdPlacementBanner : ObjectiveC.NSObject, TeadsSDK.TeadsAdPlacementProtocol, TeadsSDK.TeadsUIViewPlacement {
+  public typealias ViewType = UIKit.UIView
+  public var uiViewResult: UIKit.UIView {
+    get throws
+  }
+  #if compiler(>=5.3) && $NonescapableTypes
+  required public init(_ config: TeadsSDK.TeadsAdPlacementBannerConfig, delegate: (any TeadsSDK.TeadsAdPlacementEventsDelegate)? = nil)
+  #endif
+  #if compiler(>=5.3) && $NonescapableTypes
+  @objc convenience public init(articleUrl: Foundation.URL, widgetId: Swift.String, installationKey: Swift.String, userId: Swift.String? = nil, darkMode: Swift.Bool = false, extId: Swift.String? = nil, extSecondaryId: Swift.String? = nil, obPubImp: Swift.String? = nil, delegate: (any TeadsSDK.TeadsAdPlacementEventsDelegate)? = nil)
+  #endif
+  #if compiler(>=5.3) && $NonescapableTypes
+  @objc convenience public init(articleUrl: Foundation.URL, widgetId: Swift.String, installationKey: Swift.String, userId: Swift.String? = nil, darkMode: Swift.Bool = false, extId: Swift.String? = nil, extSecondaryId: Swift.String? = nil, obPubImp: Swift.String? = nil, floorPrice: Swift.Int, delegate: (any TeadsSDK.TeadsAdPlacementEventsDelegate)? = nil)
+  #endif
+  public func loadAd() throws -> any UIKit.UIView & TeadsSDK.DarkModeTogglable
+  @objc public func getAdView() -> UIKit.UIView
+  @objc public func toggleDarkMode(_ darkMode: Swift.Bool)
+  @objc public func viewWillTransition(to size: CoreFoundation.CGSize, with coordinator: any UIKit.UIViewControllerTransitionCoordinator)
+  public typealias Config = TeadsSDK.TeadsAdPlacementBannerConfig
+  public typealias PlacementResult = any UIKit.UIView & TeadsSDK.DarkModeTogglable
+  @objc deinit
+}
+extension TeadsSDK.TeadsAdPlacementBanner {
+  @objc dynamic public func didChangeHeight(_ newHeight: CoreFoundation.CGFloat)
+  @objc dynamic public func widgetEvent(_ eventName: Swift.String, additionalData: [Swift.String : Any])
+  @objc dynamic public func onRecClick(_ url: Foundation.URL)
+  @objc dynamic public func onOrganicRecClick(_ url: Foundation.URL)
+}
+extension TeadsSDK.TeadsAdPlacementBanner : TeadsSDK.TeadsAdPlacementIdentifiable {
+  @objc dynamic public var placementId: Swift.String {
+    @objc get
+  }
+  @objc dynamic public var placementType: TeadsSDK.TeadsAdPlacementType {
+    @objc get
+  }
+}
+@_spi(Adapters) public protocol AdapterIntegrationProviding {
+  @_spi(Adapters) var adapterIntegrationType: TeadsSDK.TeadsAdapterIntegrationType { get }
+}
+@_spi(Adapters) public enum TeadsAdPlacementEventPayloadKey {
+  @_spi(Adapters) public static let reason: Swift.String
+  @_spi(Adapters) public static let errorCode: Swift.String
+  @_spi(Adapters) public static let url: Swift.String
+  @_spi(Adapters) public static let isStoreOverlay: Swift.String
+  @_spi(Adapters) public static let message: Swift.String
+  @_spi(Adapters) public static let code: Swift.String
+  @_spi(Adapters) public static let requestId: Swift.String
+  @_spi(Adapters) public static let position: Swift.String
+}
+@_hasMissingDesignatedInitializers @objc public class TeadsAdPlacementFeed : ObjectiveC.NSObject, TeadsSDK.TeadsAdPlacementProtocol, TeadsSDK.TeadsUIViewPlacement {
+  public typealias ViewType = UIKit.UIView
+  public var uiViewResult: UIKit.UIView {
+    get throws
+  }
+  #if compiler(>=5.3) && $NonescapableTypes
+  required public init(_ config: TeadsSDK.TeadsAdPlacementFeedConfig, delegate: (any TeadsSDK.TeadsAdPlacementEventsDelegate)? = nil)
+  #endif
+  #if compiler(>=5.3) && $NonescapableTypes
+  @objc convenience public init(articleUrl: Foundation.URL, widgetId: Swift.String, installationKey: Swift.String, widgetIndex: Swift.Int, userId: Swift.String? = nil, darkMode: Swift.Bool = false, extId: Swift.String? = nil, extSecondaryId: Swift.String? = nil, obPubImp: Swift.String? = nil, delegate: (any TeadsSDK.TeadsAdPlacementEventsDelegate)? = nil)
+  #endif
+  #if compiler(>=5.3) && $NonescapableTypes
+  @objc convenience public init(articleUrl: Foundation.URL, widgetId: Swift.String, installationKey: Swift.String, widgetIndex: Swift.Int, userId: Swift.String? = nil, darkMode: Swift.Bool = false, extId: Swift.String? = nil, extSecondaryId: Swift.String? = nil, obPubImp: Swift.String? = nil, floorPrice: Swift.Int, delegate: (any TeadsSDK.TeadsAdPlacementEventsDelegate)? = nil)
+  #endif
+  #if compiler(>=5.3) && $NonescapableTypes
+  @objc convenience public init(articleUrl: Foundation.URL, widgetId: Swift.String, installationKey: Swift.String, widgetIndex: Swift.Int, userId: Swift.String? = nil, darkMode: Swift.Bool = false, extId: Swift.String? = nil, extSecondaryId: Swift.String? = nil, obPubImp: Swift.String? = nil, bundleUrl: Swift.String?, portalUrl: Swift.String?, contentUrl: Swift.String?, lang: Swift.String?, psub: Swift.String?, delegate: (any TeadsSDK.TeadsAdPlacementEventsDelegate)? = nil)
+  #endif
+  public func loadAd() throws -> any UIKit.UIView & TeadsSDK.DarkModeTogglable
+  @objc public func getAdView() -> UIKit.UIView
+  @objc public func toggleDarkMode(_ darkMode: Swift.Bool)
+  #if compiler(>=5.3) && $NonescapableTypes
+  @objc public func showExploreMore(onExploreMoreDismissed: (() -> Swift.Void)?)
+  #endif
+  @objc public func reportPageViewOnTheSameWidget()
+  @objc public func viewWillTransition(to size: CoreFoundation.CGSize, with coordinator: any UIKit.UIViewControllerTransitionCoordinator)
+  public typealias Config = TeadsSDK.TeadsAdPlacementFeedConfig
+  public typealias PlacementResult = any UIKit.UIView & TeadsSDK.DarkModeTogglable
+  @objc deinit
+}
+extension TeadsSDK.TeadsAdPlacementFeed {
+  @objc dynamic public func didChangeHeight(_ newHeight: CoreFoundation.CGFloat)
+  @objc dynamic public func widgetEvent(_ eventName: Swift.String, additionalData: [Swift.String : Any])
+  @objc dynamic public func didFailToLoad(_ reason: Swift.String, details: [Swift.String : Any])
+  @objc dynamic public func onRecClick(_ url: Foundation.URL)
+  @objc dynamic public func onOrganicRecClick(_ url: Foundation.URL)
+}
+extension TeadsSDK.TeadsAdPlacementFeed : TeadsSDK.TeadsAdPlacementIdentifiable {
+  @objc dynamic public var placementId: Swift.String {
+    @objc get
+  }
+  @objc dynamic public var placementType: TeadsSDK.TeadsAdPlacementType {
+    @objc get
+  }
+  @objc public static var testDisplay: Swift.Bool {
+    @objc get
+    @objc set
+  }
+  @objc public static var infiniteWidgetsOnTheSamePage: Swift.Bool {
+    @objc get
+    @objc set
+  }
+  #if compiler(>=5.3) && $NonescapableTypes
+  @objc public static func printLogs(domain: Swift.String? = nil)
+  #endif
+  #if compiler(>=5.3) && $NonescapableTypes
+  @objc public static var organicReferrerUrl: Swift.String? {
+    @objc get
+    @objc set
+  }
+  #endif
+}
+@_hasMissingDesignatedInitializers @preconcurrency @_Concurrency.MainActor @objc public class TeadsAdPlacementInterstitial : ObjectiveC.NSObject, @_Concurrency.MainActor TeadsSDK.TeadsAdPlacementProtocol, @_Concurrency.MainActor TeadsSDK.TeadsAdPlacementIdentifiable {
+  public typealias PlacementResult = Swift.Void
+  public typealias Config = TeadsSDK.TeadsAdPlacementInterstitialConfig
+  @_Concurrency.MainActor @preconcurrency @objc public var placementId: Swift.String {
+    @objc get
+  }
+  @_Concurrency.MainActor @preconcurrency @objc public var placementType: TeadsSDK.TeadsAdPlacementType {
+    @objc get
+  }
+  @objc @_Concurrency.MainActor @preconcurrency public var isReady: Swift.Bool {
+    @objc get
+  }
+  #if compiler(>=5.3) && $NonescapableTypes
+  @_Concurrency.MainActor @preconcurrency required public init(_ config: TeadsSDK.TeadsAdPlacementInterstitialConfig, delegate: (any TeadsSDK.TeadsAdPlacementEventsDelegate)? = nil)
+  #endif
+  #if compiler(>=5.3) && $NonescapableTypes
+  @objc @_Concurrency.MainActor @preconcurrency convenience public init(articleUrl: Foundation.URL, widgetId: Swift.String, installationKey: Swift.String, delegate: (any TeadsSDK.TeadsAdPlacementEventsDelegate)? = nil)
+  #endif
+  #if compiler(>=5.3) && $NonescapableTypes
+  @objc @_Concurrency.MainActor @preconcurrency convenience public init(articleUrl: Foundation.URL, widgetId: Swift.String, installationKey: Swift.String, floorPrice: Swift.Int, delegate: (any TeadsSDK.TeadsAdPlacementEventsDelegate)? = nil)
+  #endif
+  @objc deinit
+  @objc @_Concurrency.MainActor @preconcurrency public func invalidate()
+  @objc @_Concurrency.MainActor @preconcurrency public func loadAd()
+  #if compiler(>=5.3) && $NonescapableTypes
+  @objc @_Concurrency.MainActor @preconcurrency public func show(from viewController: UIKit.UIViewController? = nil)
+  #endif
+}
+extension TeadsSDK.TeadsAdPlacementInterstitial : SafariServices.SFSafariViewControllerDelegate {
+  @_Concurrency.MainActor @preconcurrency @objc dynamic public func safariViewControllerDidFinish(_ controller: SafariServices.SFSafariViewController)
+}
+extension TeadsSDK.TeadsAdPlacementInterstitial {
+  @objc @_Concurrency.MainActor @preconcurrency public static var testDisplay: Swift.Bool {
+    @objc get
+    @objc set
+  }
+}
+@_hasMissingDesignatedInitializers @objc public class TeadsAdPlacementMedia : ObjectiveC.NSObject, TeadsSDK.TeadsAdPlacementProtocol, TeadsSDK.TeadsUIViewPlacement {
+  public typealias ViewType = UIKit.UIView
+  final public let contentView: TeadsSDK.TeadsAdPlacementContainerView<TeadsSDK.TeadsInReadAdView>
+  #if compiler(>=5.3) && $NonescapableTypes
+  required public init(_ config: TeadsSDK.TeadsAdPlacementMediaConfig, delegate: (any TeadsSDK.TeadsAdPlacementEventsDelegate)? = nil)
+  #endif
+  #if compiler(>=5.3) && $NonescapableTypes
+  @objc convenience public init(pid: Swift.Int, articleUrl: Foundation.URL? = nil, delegate: (any TeadsSDK.TeadsAdPlacementEventsDelegate)? = nil)
+  #endif
+  #if compiler(>=5.3) && $NonescapableTypes
+  @objc convenience public init(pid: Swift.Int, articleUrl: Foundation.URL? = nil, enableValidationMode: Swift.Bool = false, delegate: (any TeadsSDK.TeadsAdPlacementEventsDelegate)? = nil)
+  #endif
+  @objc public func loadAd() throws -> UIKit.UIView
+  @objc deinit
+  public typealias Config = TeadsSDK.TeadsAdPlacementMediaConfig
+  public typealias PlacementResult = UIKit.UIView
+}
+extension TeadsSDK.TeadsAdPlacementMedia : TeadsSDK.TeadsInReadAdPlacementDelegate {
+  @objc dynamic public func didReceiveAd(ad: TeadsSDK.TeadsInReadAd, adRatio: TeadsSDK.TeadsAdRatio)
+  @objc dynamic public func didUpdateRatio(ad _: TeadsSDK.TeadsInReadAd, adRatio: TeadsSDK.TeadsAdRatio)
+  @objc dynamic public func didFailToReceiveAd(reason: TeadsSDK.AdFailReason)
+  @objc dynamic public func adOpportunityTrackerView(trackerView: TeadsSDK.TeadsAdOpportunityTrackerView)
+}
+extension TeadsSDK.TeadsAdPlacementMedia : TeadsSDK.TeadsAdPlacementIdentifiable {
+  @objc dynamic public var placementId: Swift.String {
+    @objc get
+  }
+  @objc dynamic public var placementType: TeadsSDK.TeadsAdPlacementType {
+    @objc get
+  }
+}
+extension TeadsSDK.TeadsAdPlacementMedia : TeadsSDK.TeadsAdDelegate {
+  #if compiler(>=5.3) && $NonescapableTypes
+  @objc dynamic public func willPresentModalView(ad _: TeadsSDK.TeadsAd) -> UIKit.UIViewController?
+  #endif
+  @objc dynamic public func didRecordImpression(ad _: TeadsSDK.TeadsAd)
+  @objc dynamic public func didRecordClick(ad _: TeadsSDK.TeadsAd)
+  @objc dynamic public func didCatchError(ad _: TeadsSDK.TeadsAd, error: any Swift.Error)
+}
+extension TeadsSDK.TeadsAdPlacementMedia : TeadsSDK.TeadsPlaybackDelegate {
+  @objc dynamic public func adStartPlayingAudio(_ ad: TeadsSDK.TeadsAd)
+  @objc dynamic public func adStopPlayingAudio(_ ad: TeadsSDK.TeadsAd)
+  @objc dynamic public func didPlay(_ ad: TeadsSDK.TeadsAd)
+  @objc dynamic public func didPause(_ ad: TeadsSDK.TeadsAd)
+  @objc dynamic public func didComplete(_ ad: TeadsSDK.TeadsAd)
+}
+@_hasMissingDesignatedInitializers @objc public class TeadsAdPlacementMediaNative : ObjectiveC.NSObject, TeadsSDK.TeadsAdPlacementProtocol {
+  #if compiler(>=5.3) && $NonescapableTypes
+  required public init(_ config: TeadsSDK.TeadsAdPlacementMediaConfig, delegate: (any TeadsSDK.TeadsAdPlacementEventsDelegate)?)
+  #endif
+  #if compiler(>=5.3) && $NonescapableTypes
+  @objc convenience public init(pid: Swift.Int, articleUrl: Foundation.URL? = nil, delegate: (any TeadsSDK.TeadsAdPlacementEventsDelegate)? = nil)
+  #endif
+  #if compiler(>=5.3) && $NonescapableTypes
+  @objc convenience public init(pid: Swift.Int, articleUrl: Foundation.URL? = nil, enableValidationMode: Swift.Bool = false, delegate: (any TeadsSDK.TeadsAdPlacementEventsDelegate)? = nil)
+  #endif
+  @objc public func loadAd() throws -> (TeadsSDK.TeadsNativeAdView) -> Swift.Void
+  public typealias Config = TeadsSDK.TeadsAdPlacementMediaConfig
+  public typealias PlacementResult = (TeadsSDK.TeadsNativeAdView) -> Swift.Void
+  @objc deinit
+}
+extension TeadsSDK.TeadsAdPlacementMediaNative : TeadsSDK.TeadsNativeAdPlacementDelegate {
+  @objc dynamic public func didReceiveAd(ad: TeadsSDK.TeadsNativeAd)
+  @objc dynamic public func adOpportunityTrackerView(trackerView: TeadsSDK.TeadsAdOpportunityTrackerView)
+  @objc dynamic public func didFailToReceiveAd(reason: TeadsSDK.AdFailReason)
+}
+extension TeadsSDK.TeadsAdPlacementMediaNative : TeadsSDK.TeadsAdPlacementIdentifiable {
+  @objc dynamic public var placementId: Swift.String {
+    @objc get
+  }
+  @objc dynamic public var placementType: TeadsSDK.TeadsAdPlacementType {
+    @objc get
+  }
+}
+extension TeadsSDK.TeadsAdPlacementMediaNative : TeadsSDK.TeadsPlaybackDelegate {
+  @objc dynamic public func adStartPlayingAudio(_ ad: TeadsSDK.TeadsAd)
+  @objc dynamic public func adStopPlayingAudio(_ ad: TeadsSDK.TeadsAd)
+  @objc dynamic public func didPlay(_ ad: TeadsSDK.TeadsAd)
+  @objc dynamic public func didPause(_ ad: TeadsSDK.TeadsAd)
+  @objc dynamic public func didComplete(_ ad: TeadsSDK.TeadsAd)
+}
+@_hasMissingDesignatedInitializers @objc public class TeadsAdPlacementRecommendations : ObjectiveC.NSObject, TeadsSDK.TeadsAdPlacementProtocol {
+  #if compiler(>=5.3) && $NonescapableTypes
+  required public init(_ config: any TeadsSDK.TeadsAdPlacementRecommendationsConfig, delegate: (any TeadsSDK.TeadsAdPlacementEventsDelegate)?)
+  #endif
+  #if compiler(>=5.3) && $NonescapableTypes
+  @objc convenience public init(articleUrl: Foundation.URL, widgetId: Swift.String, widgetIndex: Swift.Int, externalID: Swift.String? = nil, delegate: (any TeadsSDK.TeadsAdPlacementEventsDelegate)? = nil)
+  #endif
+  #if compiler(>=5.3) && $NonescapableTypes
+  @objc convenience public init(articleUrl: Foundation.URL, widgetId: Swift.String, widgetIndex: Swift.Int, externalID: Swift.String?, externalSecondaryID: Swift.String?, delegate: (any TeadsSDK.TeadsAdPlacementEventsDelegate)? = nil)
+  #endif
+  #if compiler(>=5.3) && $NonescapableTypes
+  @objc convenience public init(widgetId: Swift.String, widgetIndex: Swift.Int, contentUrl: Swift.String? = nil, portalUrl: Swift.String? = nil, bundleUrl: Swift.String? = nil, lang: Swift.String? = nil, psub: Swift.String? = nil, externalID: Swift.String?, externalSecondaryID: Swift.String?, delegate: (any TeadsSDK.TeadsAdPlacementEventsDelegate)? = nil)
+  #endif
+  #if compiler(>=5.3) && $NonescapableTypes
+  @objc convenience public init(widgetId: Swift.String, widgetIndex: Swift.Int, contentUrl: Swift.String? = nil, portalUrl: Swift.String? = nil, bundleUrl: Swift.String? = nil, lang: Swift.String? = nil, psub: Swift.String? = nil, delegate: (any TeadsSDK.TeadsAdPlacementEventsDelegate)? = nil)
+  #endif
+  public func loadAd() throws -> () async throws -> [TeadsSDK.OBRecommendation]
+  @objc public func handleClick(_ rec: TeadsSDK.OBRecommendation)
+  @objc public func loadAd(completion: @escaping (TeadsSDK.OBRecommendationResponse) -> Swift.Void)
+  public typealias Config = any TeadsSDK.TeadsAdPlacementRecommendationsConfig
+  public typealias PlacementResult = () async throws -> [TeadsSDK.OBRecommendation]
+  @objc deinit
+}
+extension TeadsSDK.TeadsAdPlacementRecommendations : TeadsSDK.TeadsAdPlacementIdentifiable {
+  @objc dynamic public var placementId: Swift.String {
+    @objc get
+  }
+  @objc dynamic public var placementType: TeadsSDK.TeadsAdPlacementType {
+    @objc get
+  }
+  @objc dynamic public class func configureViewabilityPerListing(for view: UIKit.UIView, withRec rec: TeadsSDK.OBRecommendation)
+  #if compiler(>=5.3) && $NonescapableTypes
+  @objc public static func getAboutURL() -> Foundation.URL?
+  #endif
+  #if compiler(>=5.3) && $NonescapableTypes
+  @objc public static func getUrl(_ rec: TeadsSDK.OBRecommendation) -> Foundation.URL?
+  #endif
+  @objc public static var testLocation: Swift.String? {
+    @objc get
+    @objc set
+  }
+  @objc public static var testRTB: Swift.Bool {
+    @objc get
+    @objc set
+  }
+  @objc public static var customUserId: Swift.String? {
+    @objc get
+    @objc set
+  }
+}
+@objc public enum TeadsAdPlacementType : Swift.Int, Swift.CaseIterable {
+  case feed, media, mediaNative, recommendations, interstitial, banner
+  #if compiler(>=5.3) && $NonescapableTypes
+  public init?(rawValue: Swift.Int)
+  #endif
+  public typealias AllCases = [TeadsSDK.TeadsAdPlacementType]
+  public typealias RawValue = Swift.Int
+  nonisolated public static var allCases: [TeadsSDK.TeadsAdPlacementType] {
+    get
+  }
+  public var rawValue: Swift.Int {
+    get
+  }
+}
+extension Swift.Dictionary where Key == Swift.String, Value == Any {
+  #if compiler(>=5.3) && $NonescapableTypes
+  public var recClickUrl: Swift.String? {
+    get
+  }
+  #endif
+}
+@_inheritsConvenienceInitializers @_hasMissingDesignatedInitializers @objc public class TeadsPrivacy : ObjectiveC.NSObject {
+  @objc public static var shared: TeadsSDK.TeadsPrivacy {
+    @objc get
+  }
+  #if compiler(>=5.3) && $NonescapableTypes
+  @objc public func setGDPRConsentString(_ consentString: Swift.String?)
+  #endif
+  #if compiler(>=5.3) && $NonescapableTypes
+  @objc public func setGDPRConsentStringV1(_ consentString: Swift.String?)
+  #endif
+  #if compiler(>=5.3) && $NonescapableTypes
+  @objc public func setGDPRConsentStringV2(_ consentString: Swift.String?)
+  #endif
+  @objc public func setGDPRApplies(_ applies: Swift.Bool)
+  #if compiler(>=5.3) && $NonescapableTypes
+  @objc public func setUSPrivacyString(_ privacyString: Swift.String?)
+  #endif
+  @objc public func setIDFAConsent(_ hasConsent: Swift.Bool)
+  #if compiler(>=5.3) && $NonescapableTypes
+  @objc public func setGPPString(_ gppString: Swift.String?)
+  #endif
+  #if compiler(>=5.3) && $NonescapableTypes
+  @objc public func setGPPSections(_ sections: Swift.String?)
+  #endif
+  @objc public func clearCustomIDFAConsent()
+  @objc public func clearAllCustomSettings()
+  @objc public var gdprApplies: Swift.Bool {
+    @objc get
+  }
+  #if compiler(>=5.3) && $NonescapableTypes
+  @objc public var gdprConsentString: Swift.String? {
+    @objc get
+  }
+  #endif
+  #if compiler(>=5.3) && $NonescapableTypes
+  @objc public var gdprConsentStringV1: Swift.String? {
+    @objc get
+  }
+  #endif
+  #if compiler(>=5.3) && $NonescapableTypes
+  @objc public var gdprConsentStringV2: Swift.String? {
+    @objc get
+  }
+  #endif
+  @objc public var hasGDPRConsentForTeads: Swift.Bool {
+    @objc get
+  }
+  #if compiler(>=5.3) && $NonescapableTypes
+  @objc public var usPrivacyString: Swift.String? {
+    @objc get
+  }
+  #endif
+  @objc public var hasOptedOutOfSale: Swift.Bool {
+    @objc get
+  }
+  #if compiler(>=5.3) && $NonescapableTypes
+  @objc public var gppString: Swift.String? {
+    @objc get
+  }
+  #endif
+  #if compiler(>=5.3) && $NonescapableTypes
+  @objc public var gppSections: Swift.String? {
+    @objc get
+  }
+  #endif
+  @objc public var gppApplies: Swift.Bool {
+    @objc get
+  }
+  @objc public var idfaTrackingAuthorized: Swift.Bool {
+    @objc get
+  }
+  #if compiler(>=5.3) && $NonescapableTypes
+  @objc public var idfaString: Swift.String? {
+    @objc get
+  }
+  #endif
+  @available(iOS 14, *)
+  @objc public func requestIDFAPermission(completion: @escaping (Swift.Bool) -> Swift.Void)
+  #if compiler(>=5.3) && $NonescapableTypes
+  @objc public var cmpSdkID: Foundation.NSNumber? {
+    @objc get
+  }
+  #endif
+  @objc public var isCMPPresent: Swift.Bool {
+    @objc get
+  }
+  @objc deinit
+}
+@_Concurrency.MainActor @preconcurrency public struct TeadsAdPlacementSwiftUIView<Placement> : SwiftUICore.View where Placement : TeadsSDK.TeadsUIViewPlacement {
+  #if compiler(>=5.3) && $NonescapableTypes
+  @_Concurrency.MainActor @preconcurrency public init(config: Placement.Config, delegate: (any TeadsSDK.TeadsAdPlacementEventsDelegate)? = nil)
+  #endif
+  @_Concurrency.MainActor @preconcurrency public var body: some SwiftUICore.View {
+    get
+  }
+  public typealias Body = @_opaqueReturnTypeOf("$s8TeadsSDK0A22AdPlacementSwiftUIViewV4bodyQrvp", 0) __<Placement>
+}
+extension SwiftUICore.View {
+  #if compiler(>=5.3) && $NonescapableTypes
+  @_Concurrency.MainActor @preconcurrency public func teadsAdPlacement<Placement>(config: Placement.Config, delegate: (any TeadsSDK.TeadsAdPlacementEventsDelegate)? = nil) -> some SwiftUICore.View where Placement : TeadsSDK.TeadsUIViewPlacement
+  
+  #endif
+}
+final public class TeadsAdPlacementViewModel<Placement> : ObjectiveC.NSObject, Combine.ObservableObject, TeadsSDK.TeadsAdPlacementEventsDelegate where Placement : TeadsSDK.TeadsUIViewPlacement {
+  @Combine.Published @_projectedValueProperty($adHeight) final public var adHeight: CoreFoundation.CGFloat {
+    get
+    @available(iOS 13.0, tvOS 13.0, watchOS 6.0, macOS 10.15, *)
+    set
+    @available(iOS 13.0, tvOS 13.0, watchOS 6.0, macOS 10.15, *)
+    _modify
+  }
+  final public var $adHeight: Combine.Published<CoreFoundation.CGFloat>.Publisher {
+    get
+    @available(iOS 14.0, tvOS 14.0, watchOS 7.0, macOS 11.0, *)
+    set
+  }
+  @Combine.Published @_projectedValueProperty($isLoading) final public var isLoading: Swift.Bool {
+    get
+    @available(iOS 13.0, tvOS 13.0, watchOS 6.0, macOS 10.15, *)
+    set
+    @available(iOS 13.0, tvOS 13.0, watchOS 6.0, macOS 10.15, *)
+    _modify
+  }
+  final public var $isLoading: Combine.Published<Swift.Bool>.Publisher {
+    get
+    @available(iOS 14.0, tvOS 14.0, watchOS 7.0, macOS 11.0, *)
+    set
+  }
+  @Combine.Published @_projectedValueProperty($hasError) final public var hasError: Swift.Bool {
+    get
+    @available(iOS 13.0, tvOS 13.0, watchOS 6.0, macOS 10.15, *)
+    set
+    @available(iOS 13.0, tvOS 13.0, watchOS 6.0, macOS 10.15, *)
+    _modify
+  }
+  final public var $hasError: Combine.Published<Swift.Bool>.Publisher {
+    get
+    @available(iOS 14.0, tvOS 14.0, watchOS 7.0, macOS 11.0, *)
+    set
+  }
+  #if compiler(>=5.3) && $NonescapableTypes
+  @Combine.Published @_projectedValueProperty($errorMessage) final public var errorMessage: Swift.String? {
+    get
+    @available(iOS 13.0, tvOS 13.0, watchOS 6.0, macOS 10.15, *)
+    set
+    @available(iOS 13.0, tvOS 13.0, watchOS 6.0, macOS 10.15, *)
+    _modify
+  }
+  #endif
+  #if compiler(>=5.3) && $NonescapableTypes
+  final public var $errorMessage: Combine.Published<Swift.String?>.Publisher {
+    get
+    @available(iOS 14.0, tvOS 14.0, watchOS 7.0, macOS 11.0, *)
+    set
+  }
+  #endif
+  #if compiler(>=5.3) && $NonescapableTypes
+  public init(config: Placement.Config, delegate: (any TeadsSDK.TeadsAdPlacementEventsDelegate)? = nil)
+  #endif
+  final public func triggerHeightUpdate()
+  final public func toggleDarkMode(_ darkMode: Swift.Bool)
+  #if compiler(>=5.3) && $NonescapableTypes
+  final public func showExploreMore(onExploreMoreDismissed: (() -> Swift.Void)? = nil)
+  #endif
+  #if compiler(>=5.3) && $NonescapableTypes
+  @objc nonisolated final public func adPlacement(_ placement: (any TeadsSDK.TeadsAdPlacementIdentifiable)?, didEmitEvent event: TeadsSDK.TeadsAdPlacementEventName, data: [Swift.String : Any]?)
+  #endif
+  public typealias ObjectWillChangePublisher = Combine.ObservableObjectPublisher
+  @objc deinit
+}
+@_hasMissingDesignatedInitializers @_Concurrency.MainActor @preconcurrency public class TeadsAdPlacementContainerView<T> : UIKit.UIView where T : UIKit.UIView {
+  @_Concurrency.MainActor @preconcurrency final public let placementView: T
+  @_Concurrency.MainActor @preconcurrency public init(placementView: T)
+  @objc deinit
+}
+extension TeadsSDK.TeadsAdPlacementContainerView : TeadsSDK.DarkModeTogglable {
+  @_Concurrency.MainActor @preconcurrency public func toggleDarkMode(_ darkMode: Swift.Bool)
+}
+@objc public enum TeadsAdPlacementEventName : Swift.Int, Swift.CaseIterable {
+  case ready
+  case rendered
+  case viewed
+  case failed
+  case clicked
+  case clickedOrganic
+  case play
+  case pause
+  case loaded
+  case complete
+  case startPlayAudio
+  case stopPlayAudio
+  case heightUpdated
+  public var description: Swift.String {
+    get
+  }
+  public var identifier: Swift.String {
+    get
+  }
+  #if compiler(>=5.3) && $NonescapableTypes
+  public init?(rawValue: Swift.Int)
+  #endif
+  public typealias AllCases = [TeadsSDK.TeadsAdPlacementEventName]
+  public typealias RawValue = Swift.Int
+  nonisolated public static var allCases: [TeadsSDK.TeadsAdPlacementEventName] {
+    get
+  }
+  public var rawValue: Swift.Int {
+    get
+  }
 }
 @_inheritsConvenienceInitializers @_hasMissingDesignatedInitializers @objc final public class AdChoicesComponent : TeadsSDK.OverlayComponent {
   final public let clickThroughUrl: Foundation.URL
@@ -557,635 +1218,6 @@ extension UIKit.UIView {
   @objc @_Concurrency.MainActor @preconcurrency dynamic public func bind(component: TeadsSDK.CommonComponent?)
   #endif
 }
-public protocol DarkModeTogglable {
-  func toggleDarkMode(_ darkMode: Swift.Bool)
-}
-public struct TeadsAdPlacementBannerConfig {
-  public let articleUrl: Foundation.URL
-  public let widgetId: Swift.String
-  public let installationKey: Swift.String
-  public let widgetIndex: Swift.Int
-  public let userId: Swift.String?
-  public let darkMode: Swift.Bool
-  public let extId: Swift.String?
-  public let extSecondaryId: Swift.String?
-  public let obPubImp: Swift.String?
-  public let floorPrice: Swift.Double?
-  #if compiler(>=5.3) && $NonescapableTypes
-  public init(articleUrl: Foundation.URL, widgetId: Swift.String, installationKey: Swift.String, widgetIndex: Swift.Int = 0, userId: Swift.String? = nil, darkMode: Swift.Bool = false, extId: Swift.String? = nil, extSecondaryId: Swift.String? = nil, obPubImp: Swift.String? = nil, floorPrice: Swift.Double? = nil)
-  #endif
-}
-public struct TeadsAdPlacementFeedConfig {
-  public let articleUrl: Foundation.URL
-  public let widgetId: Swift.String
-  public let installationKey: Swift.String
-  public let widgetIndex: Swift.Int
-  public let userId: Swift.String?
-  public let darkMode: Swift.Bool
-  public let extId: Swift.String?
-  public let extSecondaryId: Swift.String?
-  public let obPubImp: Swift.String?
-  public let floorPrice: Swift.Double?
-  #if compiler(>=5.3) && $NonescapableTypes
-  public init(articleUrl: Foundation.URL, widgetId: Swift.String, installationKey: Swift.String, widgetIndex: Swift.Int, userId: Swift.String? = nil, darkMode: Swift.Bool = false, extId: Swift.String? = nil, extSecondaryId: Swift.String? = nil, obPubImp: Swift.String? = nil, floorPrice: Swift.Double? = nil)
-  #endif
-}
-public struct TeadsAdPlacementInterstitialConfig {
-  public let articleUrl: Foundation.URL
-  public let widgetId: Swift.String
-  public let installationKey: Swift.String
-  public let floorPrice: Swift.Double?
-  #if compiler(>=5.3) && $NonescapableTypes
-  public init(articleUrl: Foundation.URL, widgetId: Swift.String, installationKey: Swift.String, floorPrice: Swift.Double? = nil)
-  #endif
-}
-public struct TeadsAdPlacementMediaConfig {
-  public let pid: Swift.Int
-  public let articleUrl: Foundation.URL?
-  public let adUnitId: Swift.String?
-  public let integrationType: Swift.String?
-  public let enableValidationMode: Swift.Bool
-  public let disableAudioSessionManagement: Swift.Bool
-  #if compiler(>=5.3) && $NonescapableTypes
-  public init(pid: Swift.Int, articleUrl: Foundation.URL? = nil, adUnitId: Swift.String? = nil, integrationType: Swift.String? = nil, enableValidationMode: Swift.Bool = false, disableAudioSessionManagement: Swift.Bool = false)
-  #endif
-}
-public protocol TeadsAdPlacementRecommendationsConfig {
-  var widgetId: Swift.String { get }
-  var widgetIndex: Swift.Int { get }
-}
-public struct TeadsAdPlacementRecommendationsURLConfig : TeadsSDK.TeadsAdPlacementRecommendationsConfig {
-  public let articleUrl: Foundation.URL
-  public let widgetId: Swift.String
-  public let widgetIndex: Swift.Int
-  public let externalID: Swift.String?
-  public let obPubImp: Swift.String?
-  #if compiler(>=5.3) && $NonescapableTypes
-  public init(articleUrl: Foundation.URL, widgetId: Swift.String, widgetIndex: Swift.Int = 0, externalID: Swift.String? = nil, obPubImp: Swift.String? = nil)
-  #endif
-}
-public struct TeadsAdPlacementRecommendationsPlatformConfig : TeadsSDK.TeadsAdPlacementRecommendationsConfig {
-  public let widgetId: Swift.String
-  public let widgetIndex: Swift.Int
-  public let contentUrl: Swift.String?
-  public let portalUrl: Swift.String?
-  public let bundleUrl: Swift.String?
-  public let lang: Swift.String?
-  public let psub: Swift.String?
-  public let obPubImp: Swift.String?
-  #if compiler(>=5.3) && $NonescapableTypes
-  public init(widgetId: Swift.String, widgetIndex: Swift.Int = 0, contentUrl: Swift.String? = nil, portalUrl: Swift.String? = nil, bundleUrl: Swift.String? = nil, lang: Swift.String? = nil, psub: Swift.String? = nil, obPubImp: Swift.String? = nil)
-  #endif
-}
-@objc public protocol TeadsAdPlacementEventsDelegate : ObjectiveC.NSObjectProtocol {
-  #if compiler(>=5.3) && $NonescapableTypes
-  @objc func adPlacement(_ placement: (any TeadsSDK.TeadsAdPlacementIdentifiable)?, didEmitEvent event: TeadsSDK.TeadsAdPlacementEventName, data: [Swift.String : Any]?)
-  #endif
-}
-@objc public protocol TeadsAdPlacementIdentifiable {
-  @objc var placementId: Swift.String { get }
-  @objc var placementType: TeadsSDK.TeadsAdPlacementType { get }
-}
-public protocol TeadsAdPlacementProtocol {
-  associatedtype PlacementResult
-  associatedtype Config
-  #if compiler(>=5.3) && $NonescapableTypes
-  init(_ config: Self.Config, delegate: (any TeadsSDK.TeadsAdPlacementEventsDelegate)?)
-  #endif
-  func loadAd() throws -> Self.PlacementResult
-}
-@objc public enum TeadsFullScreenEventName : Swift.Int, Swift.CaseIterable {
-  case willPresent
-  case presented
-  case willDismiss
-  case dismissed
-  public var description: Swift.String {
-    get
-  }
-  public var identifier: Swift.String {
-    get
-  }
-  #if compiler(>=5.3) && $NonescapableTypes
-  public init?(rawValue: Swift.Int)
-  #endif
-  public typealias AllCases = [TeadsSDK.TeadsFullScreenEventName]
-  public typealias RawValue = Swift.Int
-  nonisolated public static var allCases: [TeadsSDK.TeadsFullScreenEventName] {
-    get
-  }
-  public var rawValue: Swift.Int {
-    get
-  }
-}
-@objc public protocol TeadsFullScreenEventsDelegate : TeadsSDK.TeadsAdPlacementEventsDelegate {
-  #if compiler(>=5.3) && $NonescapableTypes
-  @objc func fullScreenPlacement(_ placement: (any TeadsSDK.TeadsAdPlacementIdentifiable)?, didEmitEvent event: TeadsSDK.TeadsFullScreenEventName, data: [Swift.String : Any]?)
-  #endif
-}
-public protocol TeadsUIViewPlacement : TeadsSDK.TeadsAdPlacementProtocol {
-  associatedtype ViewType : UIKit.UIView
-  var uiViewResult: Self.ViewType { get throws }
-}
-extension TeadsSDK.TeadsUIViewPlacement where Self.PlacementResult == Self.ViewType {
-  public var uiViewResult: Self.PlacementResult {
-    get throws
-  }
-}
-@_hasMissingDesignatedInitializers @objc public class TeadsAdPlacementBanner : ObjectiveC.NSObject, TeadsSDK.TeadsAdPlacementProtocol, TeadsSDK.TeadsUIViewPlacement {
-  public typealias ViewType = UIKit.UIView
-  public var uiViewResult: UIKit.UIView {
-    get throws
-  }
-  #if compiler(>=5.3) && $NonescapableTypes
-  required public init(_ config: TeadsSDK.TeadsAdPlacementBannerConfig, delegate: (any TeadsSDK.TeadsAdPlacementEventsDelegate)? = nil)
-  #endif
-  #if compiler(>=5.3) && $NonescapableTypes
-  @objc convenience public init(articleUrl: Foundation.URL, widgetId: Swift.String, installationKey: Swift.String, userId: Swift.String? = nil, darkMode: Swift.Bool = false, extId: Swift.String? = nil, extSecondaryId: Swift.String? = nil, obPubImp: Swift.String? = nil, delegate: (any TeadsSDK.TeadsAdPlacementEventsDelegate)? = nil)
-  #endif
-  #if compiler(>=5.3) && $NonescapableTypes
-  @objc convenience public init(articleUrl: Foundation.URL, widgetId: Swift.String, installationKey: Swift.String, userId: Swift.String? = nil, darkMode: Swift.Bool = false, extId: Swift.String? = nil, extSecondaryId: Swift.String? = nil, obPubImp: Swift.String? = nil, floorPrice: Swift.Int, delegate: (any TeadsSDK.TeadsAdPlacementEventsDelegate)? = nil)
-  #endif
-  public func loadAd() throws -> any UIKit.UIView & TeadsSDK.DarkModeTogglable
-  @objc public func getAdView() -> UIKit.UIView
-  @objc public func toggleDarkMode(_ darkMode: Swift.Bool)
-  @objc public func viewWillTransition(to size: CoreFoundation.CGSize, with coordinator: any UIKit.UIViewControllerTransitionCoordinator)
-  public typealias Config = TeadsSDK.TeadsAdPlacementBannerConfig
-  public typealias PlacementResult = any UIKit.UIView & TeadsSDK.DarkModeTogglable
-  @objc deinit
-}
-extension TeadsSDK.TeadsAdPlacementBanner {
-  @objc dynamic public func didChangeHeight(_ newHeight: CoreFoundation.CGFloat)
-  @objc dynamic public func widgetEvent(_ eventName: Swift.String, additionalData: [Swift.String : Any])
-  @objc dynamic public func onRecClick(_ url: Foundation.URL)
-  @objc dynamic public func onOrganicRecClick(_ url: Foundation.URL)
-}
-extension TeadsSDK.TeadsAdPlacementBanner : TeadsSDK.TeadsAdPlacementIdentifiable {
-  @objc dynamic public var placementId: Swift.String {
-    @objc get
-  }
-  @objc dynamic public var placementType: TeadsSDK.TeadsAdPlacementType {
-    @objc get
-  }
-}
-@_spi(Adapters) public protocol AdapterIntegrationProviding {
-  @_spi(Adapters) var adapterIntegrationType: TeadsSDK.TeadsAdapterIntegrationType { get }
-}
-@_spi(Adapters) public enum TeadsAdPlacementEventPayloadKey {
-  @_spi(Adapters) public static let reason: Swift.String
-  @_spi(Adapters) public static let errorCode: Swift.String
-  @_spi(Adapters) public static let url: Swift.String
-  @_spi(Adapters) public static let isStoreOverlay: Swift.String
-}
-@_hasMissingDesignatedInitializers @objc public class TeadsAdPlacementFeed : ObjectiveC.NSObject, TeadsSDK.TeadsAdPlacementProtocol, TeadsSDK.TeadsUIViewPlacement {
-  public typealias ViewType = UIKit.UIView
-  public var uiViewResult: UIKit.UIView {
-    get throws
-  }
-  #if compiler(>=5.3) && $NonescapableTypes
-  required public init(_ config: TeadsSDK.TeadsAdPlacementFeedConfig, delegate: (any TeadsSDK.TeadsAdPlacementEventsDelegate)? = nil)
-  #endif
-  #if compiler(>=5.3) && $NonescapableTypes
-  @objc convenience public init(articleUrl: Foundation.URL, widgetId: Swift.String, installationKey: Swift.String, widgetIndex: Swift.Int, userId: Swift.String? = nil, darkMode: Swift.Bool = false, extId: Swift.String? = nil, extSecondaryId: Swift.String? = nil, obPubImp: Swift.String? = nil, delegate: (any TeadsSDK.TeadsAdPlacementEventsDelegate)? = nil)
-  #endif
-  #if compiler(>=5.3) && $NonescapableTypes
-  @objc convenience public init(articleUrl: Foundation.URL, widgetId: Swift.String, installationKey: Swift.String, widgetIndex: Swift.Int, userId: Swift.String? = nil, darkMode: Swift.Bool = false, extId: Swift.String? = nil, extSecondaryId: Swift.String? = nil, obPubImp: Swift.String? = nil, floorPrice: Swift.Int, delegate: (any TeadsSDK.TeadsAdPlacementEventsDelegate)? = nil)
-  #endif
-  public func loadAd() throws -> any UIKit.UIView & TeadsSDK.DarkModeTogglable
-  @objc public func getAdView() -> UIKit.UIView
-  @objc public func toggleDarkMode(_ darkMode: Swift.Bool)
-  #if compiler(>=5.3) && $NonescapableTypes
-  @objc public func showExploreMore(onExploreMoreDismissed: (() -> Swift.Void)?)
-  #endif
-  @objc public func reportPageViewOnTheSameWidget()
-  @objc public func viewWillTransition(to size: CoreFoundation.CGSize, with coordinator: any UIKit.UIViewControllerTransitionCoordinator)
-  public typealias Config = TeadsSDK.TeadsAdPlacementFeedConfig
-  public typealias PlacementResult = any UIKit.UIView & TeadsSDK.DarkModeTogglable
-  @objc deinit
-}
-extension TeadsSDK.TeadsAdPlacementFeed {
-  @objc dynamic public func didChangeHeight(_ newHeight: CoreFoundation.CGFloat)
-  @objc dynamic public func widgetEvent(_ eventName: Swift.String, additionalData: [Swift.String : Any])
-  @objc dynamic public func onRecClick(_ url: Foundation.URL)
-  @objc dynamic public func onOrganicRecClick(_ url: Foundation.URL)
-}
-extension TeadsSDK.TeadsAdPlacementFeed : TeadsSDK.TeadsAdPlacementIdentifiable {
-  @objc dynamic public var placementId: Swift.String {
-    @objc get
-  }
-  @objc dynamic public var placementType: TeadsSDK.TeadsAdPlacementType {
-    @objc get
-  }
-  @objc public static var testDisplay: Swift.Bool {
-    @objc get
-    @objc set
-  }
-  @objc public static var infiniteWidgetsOnTheSamePage: Swift.Bool {
-    @objc get
-    @objc set
-  }
-  #if compiler(>=5.3) && $NonescapableTypes
-  @objc public static func printLogs(domain: Swift.String? = nil)
-  #endif
-  #if compiler(>=5.3) && $NonescapableTypes
-  @objc public static var organicReferrerUrl: Swift.String? {
-    @objc get
-    @objc set
-  }
-  #endif
-}
-@_hasMissingDesignatedInitializers @preconcurrency @_Concurrency.MainActor @objc public class TeadsAdPlacementInterstitial : ObjectiveC.NSObject, @_Concurrency.MainActor TeadsSDK.TeadsAdPlacementProtocol, @_Concurrency.MainActor TeadsSDK.TeadsAdPlacementIdentifiable {
-  public typealias PlacementResult = Swift.Void
-  public typealias Config = TeadsSDK.TeadsAdPlacementInterstitialConfig
-  @_Concurrency.MainActor @preconcurrency @objc public var placementId: Swift.String {
-    @objc get
-  }
-  @_Concurrency.MainActor @preconcurrency @objc public var placementType: TeadsSDK.TeadsAdPlacementType {
-    @objc get
-  }
-  @objc @_Concurrency.MainActor @preconcurrency public var isReady: Swift.Bool {
-    @objc get
-  }
-  #if compiler(>=5.3) && $NonescapableTypes
-  @_Concurrency.MainActor @preconcurrency required public init(_ config: TeadsSDK.TeadsAdPlacementInterstitialConfig, delegate: (any TeadsSDK.TeadsAdPlacementEventsDelegate)? = nil)
-  #endif
-  #if compiler(>=5.3) && $NonescapableTypes
-  @objc @_Concurrency.MainActor @preconcurrency convenience public init(articleUrl: Foundation.URL, widgetId: Swift.String, installationKey: Swift.String, delegate: (any TeadsSDK.TeadsAdPlacementEventsDelegate)? = nil)
-  #endif
-  #if compiler(>=5.3) && $NonescapableTypes
-  @objc @_Concurrency.MainActor @preconcurrency convenience public init(articleUrl: Foundation.URL, widgetId: Swift.String, installationKey: Swift.String, floorPrice: Swift.Int, delegate: (any TeadsSDK.TeadsAdPlacementEventsDelegate)? = nil)
-  #endif
-  @objc deinit
-  @objc @_Concurrency.MainActor @preconcurrency public func invalidate()
-  @objc @_Concurrency.MainActor @preconcurrency public func loadAd()
-  #if compiler(>=5.3) && $NonescapableTypes
-  @objc @_Concurrency.MainActor @preconcurrency public func show(from viewController: UIKit.UIViewController? = nil)
-  #endif
-}
-extension TeadsSDK.TeadsAdPlacementInterstitial : SafariServices.SFSafariViewControllerDelegate {
-  @_Concurrency.MainActor @preconcurrency @objc dynamic public func safariViewControllerDidFinish(_ controller: SafariServices.SFSafariViewController)
-}
-extension TeadsSDK.TeadsAdPlacementInterstitial {
-  @objc @_Concurrency.MainActor @preconcurrency public static var testDisplay: Swift.Bool {
-    @objc get
-    @objc set
-  }
-}
-@_hasMissingDesignatedInitializers @objc public class TeadsAdPlacementMedia : ObjectiveC.NSObject, TeadsSDK.TeadsAdPlacementProtocol, TeadsSDK.TeadsUIViewPlacement {
-  public typealias ViewType = UIKit.UIView
-  final public let contentView: TeadsSDK.TeadsAdPlacementContainerView<TeadsSDK.TeadsInReadAdView>
-  #if compiler(>=5.3) && $NonescapableTypes
-  required public init(_ config: TeadsSDK.TeadsAdPlacementMediaConfig, delegate: (any TeadsSDK.TeadsAdPlacementEventsDelegate)? = nil)
-  #endif
-  #if compiler(>=5.3) && $NonescapableTypes
-  @objc convenience public init(pid: Swift.Int, articleUrl: Foundation.URL? = nil, delegate: (any TeadsSDK.TeadsAdPlacementEventsDelegate)? = nil)
-  #endif
-  #if compiler(>=5.3) && $NonescapableTypes
-  @objc convenience public init(pid: Swift.Int, articleUrl: Foundation.URL? = nil, enableValidationMode: Swift.Bool = false, delegate: (any TeadsSDK.TeadsAdPlacementEventsDelegate)? = nil)
-  #endif
-  @objc public func loadAd() throws -> UIKit.UIView
-  @objc deinit
-  public typealias Config = TeadsSDK.TeadsAdPlacementMediaConfig
-  public typealias PlacementResult = UIKit.UIView
-}
-extension TeadsSDK.TeadsAdPlacementMedia : TeadsSDK.TeadsInReadAdPlacementDelegate {
-  @objc dynamic public func didReceiveAd(ad: TeadsSDK.TeadsInReadAd, adRatio: TeadsSDK.TeadsAdRatio)
-  @objc dynamic public func didUpdateRatio(ad _: TeadsSDK.TeadsInReadAd, adRatio: TeadsSDK.TeadsAdRatio)
-  @objc dynamic public func didFailToReceiveAd(reason: TeadsSDK.AdFailReason)
-  @objc dynamic public func adOpportunityTrackerView(trackerView: TeadsSDK.TeadsAdOpportunityTrackerView)
-}
-extension TeadsSDK.TeadsAdPlacementMedia : TeadsSDK.TeadsAdPlacementIdentifiable {
-  @objc dynamic public var placementId: Swift.String {
-    @objc get
-  }
-  @objc dynamic public var placementType: TeadsSDK.TeadsAdPlacementType {
-    @objc get
-  }
-}
-extension TeadsSDK.TeadsAdPlacementMedia : TeadsSDK.TeadsAdDelegate {
-  #if compiler(>=5.3) && $NonescapableTypes
-  @objc dynamic public func willPresentModalView(ad _: TeadsSDK.TeadsAd) -> UIKit.UIViewController?
-  #endif
-  @objc dynamic public func didRecordImpression(ad _: TeadsSDK.TeadsAd)
-  @objc dynamic public func didRecordClick(ad _: TeadsSDK.TeadsAd)
-  @objc dynamic public func didCatchError(ad _: TeadsSDK.TeadsAd, error: any Swift.Error)
-}
-extension TeadsSDK.TeadsAdPlacementMedia : TeadsSDK.TeadsPlaybackDelegate {
-  @objc dynamic public func adStartPlayingAudio(_ ad: TeadsSDK.TeadsAd)
-  @objc dynamic public func adStopPlayingAudio(_ ad: TeadsSDK.TeadsAd)
-  @objc dynamic public func didPlay(_ ad: TeadsSDK.TeadsAd)
-  @objc dynamic public func didPause(_ ad: TeadsSDK.TeadsAd)
-  @objc dynamic public func didComplete(_ ad: TeadsSDK.TeadsAd)
-}
-@_hasMissingDesignatedInitializers @objc public class TeadsAdPlacementMediaNative : ObjectiveC.NSObject, TeadsSDK.TeadsAdPlacementProtocol {
-  #if compiler(>=5.3) && $NonescapableTypes
-  required public init(_ config: TeadsSDK.TeadsAdPlacementMediaConfig, delegate: (any TeadsSDK.TeadsAdPlacementEventsDelegate)?)
-  #endif
-  #if compiler(>=5.3) && $NonescapableTypes
-  @objc convenience public init(pid: Swift.Int, articleUrl: Foundation.URL? = nil, delegate: (any TeadsSDK.TeadsAdPlacementEventsDelegate)? = nil)
-  #endif
-  #if compiler(>=5.3) && $NonescapableTypes
-  @objc convenience public init(pid: Swift.Int, articleUrl: Foundation.URL? = nil, enableValidationMode: Swift.Bool = false, delegate: (any TeadsSDK.TeadsAdPlacementEventsDelegate)? = nil)
-  #endif
-  @objc public func loadAd() throws -> (TeadsSDK.TeadsNativeAdView) -> Swift.Void
-  public typealias Config = TeadsSDK.TeadsAdPlacementMediaConfig
-  public typealias PlacementResult = (TeadsSDK.TeadsNativeAdView) -> Swift.Void
-  @objc deinit
-}
-extension TeadsSDK.TeadsAdPlacementMediaNative : TeadsSDK.TeadsNativeAdPlacementDelegate {
-  @objc dynamic public func didReceiveAd(ad: TeadsSDK.TeadsNativeAd)
-  @objc dynamic public func adOpportunityTrackerView(trackerView: TeadsSDK.TeadsAdOpportunityTrackerView)
-  @objc dynamic public func didFailToReceiveAd(reason: TeadsSDK.AdFailReason)
-}
-extension TeadsSDK.TeadsAdPlacementMediaNative : TeadsSDK.TeadsAdPlacementIdentifiable {
-  @objc dynamic public var placementId: Swift.String {
-    @objc get
-  }
-  @objc dynamic public var placementType: TeadsSDK.TeadsAdPlacementType {
-    @objc get
-  }
-}
-extension TeadsSDK.TeadsAdPlacementMediaNative : TeadsSDK.TeadsPlaybackDelegate {
-  @objc dynamic public func adStartPlayingAudio(_ ad: TeadsSDK.TeadsAd)
-  @objc dynamic public func adStopPlayingAudio(_ ad: TeadsSDK.TeadsAd)
-  @objc dynamic public func didPlay(_ ad: TeadsSDK.TeadsAd)
-  @objc dynamic public func didPause(_ ad: TeadsSDK.TeadsAd)
-  @objc dynamic public func didComplete(_ ad: TeadsSDK.TeadsAd)
-}
-@_hasMissingDesignatedInitializers @objc public class TeadsAdPlacementRecommendations : ObjectiveC.NSObject, TeadsSDK.TeadsAdPlacementProtocol {
-  #if compiler(>=5.3) && $NonescapableTypes
-  required public init(_ config: any TeadsSDK.TeadsAdPlacementRecommendationsConfig, delegate: (any TeadsSDK.TeadsAdPlacementEventsDelegate)?)
-  #endif
-  #if compiler(>=5.3) && $NonescapableTypes
-  @objc convenience public init(articleUrl: Foundation.URL, widgetId: Swift.String, widgetIndex: Swift.Int, externalID: Swift.String? = nil, delegate: (any TeadsSDK.TeadsAdPlacementEventsDelegate)? = nil)
-  #endif
-  #if compiler(>=5.3) && $NonescapableTypes
-  @objc convenience public init(widgetId: Swift.String, widgetIndex: Swift.Int, contentUrl: Swift.String? = nil, portalUrl: Swift.String? = nil, bundleUrl: Swift.String? = nil, lang: Swift.String? = nil, psub: Swift.String? = nil, delegate: (any TeadsSDK.TeadsAdPlacementEventsDelegate)? = nil)
-  #endif
-  public func loadAd() throws -> () async throws -> [TeadsSDK.OBRecommendation]
-  @objc public func handleClick(_ rec: TeadsSDK.OBRecommendation)
-  @objc public func loadAd(completion: @escaping (TeadsSDK.OBRecommendationResponse) -> Swift.Void)
-  public typealias Config = any TeadsSDK.TeadsAdPlacementRecommendationsConfig
-  public typealias PlacementResult = () async throws -> [TeadsSDK.OBRecommendation]
-  @objc deinit
-}
-extension TeadsSDK.TeadsAdPlacementRecommendations : TeadsSDK.TeadsAdPlacementIdentifiable {
-  @objc dynamic public var placementId: Swift.String {
-    @objc get
-  }
-  @objc dynamic public var placementType: TeadsSDK.TeadsAdPlacementType {
-    @objc get
-  }
-  @objc dynamic public class func configureViewabilityPerListing(for view: UIKit.UIView, withRec rec: TeadsSDK.OBRecommendation)
-  #if compiler(>=5.3) && $NonescapableTypes
-  @objc public static func getAboutURL() -> Foundation.URL?
-  #endif
-  #if compiler(>=5.3) && $NonescapableTypes
-  @objc public static func getUrl(_ rec: TeadsSDK.OBRecommendation) -> Foundation.URL?
-  #endif
-  @objc public static var testLocation: Swift.String? {
-    @objc get
-    @objc set
-  }
-  @objc public static var testRTB: Swift.Bool {
-    @objc get
-    @objc set
-  }
-  @objc public static var customUserId: Swift.String? {
-    @objc get
-    @objc set
-  }
-}
-@objc public enum TeadsAdPlacementType : Swift.Int, Swift.CaseIterable {
-  case feed, media, mediaNative, recommendations, interstitial, banner
-  #if compiler(>=5.3) && $NonescapableTypes
-  public init?(rawValue: Swift.Int)
-  #endif
-  public typealias AllCases = [TeadsSDK.TeadsAdPlacementType]
-  public typealias RawValue = Swift.Int
-  nonisolated public static var allCases: [TeadsSDK.TeadsAdPlacementType] {
-    get
-  }
-  public var rawValue: Swift.Int {
-    get
-  }
-}
-extension Swift.Dictionary where Key == Swift.String, Value == Any {
-  #if compiler(>=5.3) && $NonescapableTypes
-  public var recClickUrl: Swift.String? {
-    get
-  }
-  #endif
-}
-@_inheritsConvenienceInitializers @_hasMissingDesignatedInitializers @objc public class TeadsPrivacy : ObjectiveC.NSObject {
-  @objc public static var shared: TeadsSDK.TeadsPrivacy {
-    @objc get
-  }
-  #if compiler(>=5.3) && $NonescapableTypes
-  @objc public func setGDPRConsentString(_ consentString: Swift.String?)
-  #endif
-  #if compiler(>=5.3) && $NonescapableTypes
-  @objc public func setGDPRConsentStringV1(_ consentString: Swift.String?)
-  #endif
-  #if compiler(>=5.3) && $NonescapableTypes
-  @objc public func setGDPRConsentStringV2(_ consentString: Swift.String?)
-  #endif
-  @objc public func setGDPRApplies(_ applies: Swift.Bool)
-  #if compiler(>=5.3) && $NonescapableTypes
-  @objc public func setUSPrivacyString(_ privacyString: Swift.String?)
-  #endif
-  @objc public func setIDFAConsent(_ hasConsent: Swift.Bool)
-  #if compiler(>=5.3) && $NonescapableTypes
-  @objc public func setGPPString(_ gppString: Swift.String?)
-  #endif
-  #if compiler(>=5.3) && $NonescapableTypes
-  @objc public func setGPPSections(_ sections: Swift.String?)
-  #endif
-  @objc public func clearCustomIDFAConsent()
-  @objc public func clearAllCustomSettings()
-  @objc public var gdprApplies: Swift.Bool {
-    @objc get
-  }
-  #if compiler(>=5.3) && $NonescapableTypes
-  @objc public var gdprConsentString: Swift.String? {
-    @objc get
-  }
-  #endif
-  #if compiler(>=5.3) && $NonescapableTypes
-  @objc public var gdprConsentStringV1: Swift.String? {
-    @objc get
-  }
-  #endif
-  #if compiler(>=5.3) && $NonescapableTypes
-  @objc public var gdprConsentStringV2: Swift.String? {
-    @objc get
-  }
-  #endif
-  @objc public var hasGDPRConsentForTeads: Swift.Bool {
-    @objc get
-  }
-  #if compiler(>=5.3) && $NonescapableTypes
-  @objc public var usPrivacyString: Swift.String? {
-    @objc get
-  }
-  #endif
-  @objc public var hasOptedOutOfSale: Swift.Bool {
-    @objc get
-  }
-  #if compiler(>=5.3) && $NonescapableTypes
-  @objc public var gppString: Swift.String? {
-    @objc get
-  }
-  #endif
-  #if compiler(>=5.3) && $NonescapableTypes
-  @objc public var gppSections: Swift.String? {
-    @objc get
-  }
-  #endif
-  @objc public var gppApplies: Swift.Bool {
-    @objc get
-  }
-  @objc public var idfaTrackingAuthorized: Swift.Bool {
-    @objc get
-  }
-  #if compiler(>=5.3) && $NonescapableTypes
-  @objc public var idfaString: Swift.String? {
-    @objc get
-  }
-  #endif
-  @available(iOS 14, *)
-  @objc public func requestIDFAPermission(completion: @escaping (Swift.Bool) -> Swift.Void)
-  #if compiler(>=5.3) && $NonescapableTypes
-  @objc public var cmpSdkID: Foundation.NSNumber? {
-    @objc get
-  }
-  #endif
-  @objc public var isCMPPresent: Swift.Bool {
-    @objc get
-  }
-  @objc deinit
-}
-@_Concurrency.MainActor @preconcurrency public struct TeadsAdPlacementSwiftUIView<Placement> : SwiftUICore.View where Placement : TeadsSDK.TeadsUIViewPlacement {
-  #if compiler(>=5.3) && $NonescapableTypes
-  @_Concurrency.MainActor @preconcurrency public init(config: Placement.Config, delegate: (any TeadsSDK.TeadsAdPlacementEventsDelegate)? = nil)
-  #endif
-  @_Concurrency.MainActor @preconcurrency public var body: some SwiftUICore.View {
-    get
-  }
-  public typealias Body = @_opaqueReturnTypeOf("$s8TeadsSDK0A22AdPlacementSwiftUIViewV4bodyQrvp", 0) __<Placement>
-}
-extension SwiftUICore.View {
-  #if compiler(>=5.3) && $NonescapableTypes
-  @_Concurrency.MainActor @preconcurrency public func teadsAdPlacement<Placement>(config: Placement.Config, delegate: (any TeadsSDK.TeadsAdPlacementEventsDelegate)? = nil) -> some SwiftUICore.View where Placement : TeadsSDK.TeadsUIViewPlacement
-  
-  #endif
-}
-final public class TeadsAdPlacementViewModel<Placement> : ObjectiveC.NSObject, Combine.ObservableObject, TeadsSDK.TeadsAdPlacementEventsDelegate where Placement : TeadsSDK.TeadsUIViewPlacement {
-  @Combine.Published @_projectedValueProperty($adHeight) final public var adHeight: CoreFoundation.CGFloat {
-    get
-    @available(iOS 13.0, tvOS 13.0, watchOS 6.0, macOS 10.15, *)
-    set
-    @available(iOS 13.0, tvOS 13.0, watchOS 6.0, macOS 10.15, *)
-    _modify
-  }
-  final public var $adHeight: Combine.Published<CoreFoundation.CGFloat>.Publisher {
-    get
-    @available(iOS 14.0, tvOS 14.0, watchOS 7.0, macOS 11.0, *)
-    set
-  }
-  @Combine.Published @_projectedValueProperty($isLoading) final public var isLoading: Swift.Bool {
-    get
-    @available(iOS 13.0, tvOS 13.0, watchOS 6.0, macOS 10.15, *)
-    set
-    @available(iOS 13.0, tvOS 13.0, watchOS 6.0, macOS 10.15, *)
-    _modify
-  }
-  final public var $isLoading: Combine.Published<Swift.Bool>.Publisher {
-    get
-    @available(iOS 14.0, tvOS 14.0, watchOS 7.0, macOS 11.0, *)
-    set
-  }
-  @Combine.Published @_projectedValueProperty($hasError) final public var hasError: Swift.Bool {
-    get
-    @available(iOS 13.0, tvOS 13.0, watchOS 6.0, macOS 10.15, *)
-    set
-    @available(iOS 13.0, tvOS 13.0, watchOS 6.0, macOS 10.15, *)
-    _modify
-  }
-  final public var $hasError: Combine.Published<Swift.Bool>.Publisher {
-    get
-    @available(iOS 14.0, tvOS 14.0, watchOS 7.0, macOS 11.0, *)
-    set
-  }
-  #if compiler(>=5.3) && $NonescapableTypes
-  @Combine.Published @_projectedValueProperty($errorMessage) final public var errorMessage: Swift.String? {
-    get
-    @available(iOS 13.0, tvOS 13.0, watchOS 6.0, macOS 10.15, *)
-    set
-    @available(iOS 13.0, tvOS 13.0, watchOS 6.0, macOS 10.15, *)
-    _modify
-  }
-  #endif
-  #if compiler(>=5.3) && $NonescapableTypes
-  final public var $errorMessage: Combine.Published<Swift.String?>.Publisher {
-    get
-    @available(iOS 14.0, tvOS 14.0, watchOS 7.0, macOS 11.0, *)
-    set
-  }
-  #endif
-  #if compiler(>=5.3) && $NonescapableTypes
-  public init(config: Placement.Config, delegate: (any TeadsSDK.TeadsAdPlacementEventsDelegate)? = nil)
-  #endif
-  final public func triggerHeightUpdate()
-  final public func toggleDarkMode(_ darkMode: Swift.Bool)
-  #if compiler(>=5.3) && $NonescapableTypes
-  final public func showExploreMore(onExploreMoreDismissed: (() -> Swift.Void)? = nil)
-  #endif
-  #if compiler(>=5.3) && $NonescapableTypes
-  @objc nonisolated final public func adPlacement(_ placement: (any TeadsSDK.TeadsAdPlacementIdentifiable)?, didEmitEvent event: TeadsSDK.TeadsAdPlacementEventName, data: [Swift.String : Any]?)
-  #endif
-  public typealias ObjectWillChangePublisher = Combine.ObservableObjectPublisher
-  @objc deinit
-}
-@_hasMissingDesignatedInitializers @_Concurrency.MainActor @preconcurrency public class TeadsAdPlacementContainerView<T> : UIKit.UIView where T : UIKit.UIView {
-  @_Concurrency.MainActor @preconcurrency final public let placementView: T
-  @_Concurrency.MainActor @preconcurrency public init(placementView: T)
-  @objc deinit
-}
-extension TeadsSDK.TeadsAdPlacementContainerView : TeadsSDK.DarkModeTogglable {
-  @_Concurrency.MainActor @preconcurrency public func toggleDarkMode(_ darkMode: Swift.Bool)
-}
-@objc public enum TeadsAdPlacementEventName : Swift.Int, Swift.CaseIterable {
-  case ready
-  case rendered
-  case viewed
-  case failed
-  case clicked
-  case clickedOrganic
-  case play
-  case pause
-  case loaded
-  case complete
-  case startPlayAudio
-  case stopPlayAudio
-  case heightUpdated
-  public var description: Swift.String {
-    get
-  }
-  public var identifier: Swift.String {
-    get
-  }
-  #if compiler(>=5.3) && $NonescapableTypes
-  public init?(rawValue: Swift.Int)
-  #endif
-  public typealias AllCases = [TeadsSDK.TeadsAdPlacementEventName]
-  public typealias RawValue = Swift.Int
-  nonisolated public static var allCases: [TeadsSDK.TeadsAdPlacementEventName] {
-    get
-  }
-  public var rawValue: Swift.Int {
-    get
-  }
-}
 @_inheritsConvenienceInitializers @_hasMissingDesignatedInitializers @objc final public class TagBinderBuilder : ObjectiveC.NSObject {
   @objc final public var titleLabelTag: Swift.Int {
     @objc get
@@ -1365,6 +1397,17 @@ extension TeadsSDK.OBErrorType : Swift.RawRepresentable {}
 extension TeadsSDK.OBErrorCode : Swift.Equatable {}
 extension TeadsSDK.OBErrorCode : Swift.Hashable {}
 extension TeadsSDK.OBErrorCode : Swift.RawRepresentable {}
+extension TeadsSDK.TeadsFullScreenEventName : Swift.Equatable {}
+extension TeadsSDK.TeadsFullScreenEventName : Swift.Hashable {}
+extension TeadsSDK.TeadsFullScreenEventName : Swift.RawRepresentable {}
+extension TeadsSDK.TeadsAdPlacementInterstitial : Swift.Sendable {}
+extension TeadsSDK.TeadsAdPlacementType : Swift.Equatable {}
+extension TeadsSDK.TeadsAdPlacementType : Swift.Hashable {}
+extension TeadsSDK.TeadsAdPlacementType : Swift.RawRepresentable {}
+extension TeadsSDK.TeadsAdPlacementSwiftUIView : Swift.Sendable {}
+extension TeadsSDK.TeadsAdPlacementEventName : Swift.Equatable {}
+extension TeadsSDK.TeadsAdPlacementEventName : Swift.Hashable {}
+extension TeadsSDK.TeadsAdPlacementEventName : Swift.RawRepresentable {}
 extension TeadsSDK.TeadsAdapterSettings : Swift.Encodable {}
 extension TeadsSDK.TeadsAdapterSettings : Swift.Decodable {}
 extension TeadsSDK.FrameworkType : Swift.Equatable {}
@@ -1380,17 +1423,6 @@ extension TeadsSDK.AdErrorCode : Swift.RawRepresentable {}
 @_spi(Adapters) extension TeadsSDK.AdLoaderErrorType : Swift.RawRepresentable {}
 extension TeadsSDK.TeadsAdRequestSettings : Swift.Encodable {}
 extension TeadsSDK.TeadsAdRequestSettings : Swift.Decodable {}
-extension TeadsSDK.TeadsFullScreenEventName : Swift.Equatable {}
-extension TeadsSDK.TeadsFullScreenEventName : Swift.Hashable {}
-extension TeadsSDK.TeadsFullScreenEventName : Swift.RawRepresentable {}
-extension TeadsSDK.TeadsAdPlacementInterstitial : Swift.Sendable {}
-extension TeadsSDK.TeadsAdPlacementType : Swift.Equatable {}
-extension TeadsSDK.TeadsAdPlacementType : Swift.Hashable {}
-extension TeadsSDK.TeadsAdPlacementType : Swift.RawRepresentable {}
-extension TeadsSDK.TeadsAdPlacementSwiftUIView : Swift.Sendable {}
-extension TeadsSDK.TeadsAdPlacementEventName : Swift.Equatable {}
-extension TeadsSDK.TeadsAdPlacementEventName : Swift.Hashable {}
-extension TeadsSDK.TeadsAdPlacementEventName : Swift.RawRepresentable {}
 extension TeadsSDK.MediaScale : Swift.Equatable {}
 extension TeadsSDK.MediaScale : Swift.Hashable {}
 extension TeadsSDK.MediaScale : Swift.RawRepresentable {}

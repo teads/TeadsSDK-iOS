@@ -10,7 +10,7 @@
 		</data>
 		<key>ios-arm64/TeadsAdMobAdapter.framework/Info.plist</key>
 		<data>
-		IZAsu3RwMshVklQ1stNAkw8+6/A=
+		EMnYAkXaaupMdNfwAHbzx3skPtI=
 		</data>
 		<key>ios-arm64/TeadsAdMobAdapter.framework/Modules/TeadsAdMobAdapter.swiftmodule/arm64-apple-ios.abi.json</key>
 		<data>
@@ -42,7 +42,7 @@
 		</data>
 		<key>ios-arm64_x86_64-simulator/TeadsAdMobAdapter.framework/Info.plist</key>
 		<data>
-		jPJBVb7aiLti4KvJMNMmb9GFXPU=
+		SJQSNxXMwiftBQyuoGtDyfDjpBo=
 		</data>
 		<key>ios-arm64_x86_64-simulator/TeadsAdMobAdapter.framework/Modules/TeadsAdMobAdapter.swiftmodule/arm64-apple-ios-simulator.abi.json</key>
 		<data>
@@ -98,7 +98,7 @@
 		<dict>
 			<key>hash2</key>
 			<data>
-			rc5Du4Mnye0afIlcI0rbFlF8DB64tYZ29dI3x3Jp4VQ=
+			WeYyse67tRh2c6eUtaiYMGBqGlzzAPyqoEs6hWPNtuw=
 			</data>
 		</dict>
 		<key>ios-arm64/TeadsAdMobAdapter.framework/Modules/TeadsAdMobAdapter.swiftmodule/arm64-apple-ios.abi.json</key>
@@ -154,7 +154,7 @@
 		<dict>
 			<key>hash2</key>
 			<data>
-			g5ELcyJ4UpyRJgeZgHsNj0lV3UiRM0S29App/aEz7L0=
+			UmuCqK3Xi5alpzmvLq3drvXcUoKlzJVa4MKm8Ofhvvc=
 			</data>
 		</dict>
 		<key>ios-arm64_x86_64-simulator/TeadsAdMobAdapter.framework/Modules/TeadsAdMobAdapter.swiftmodule/arm64-apple-ios-simulator.abi.json</key>

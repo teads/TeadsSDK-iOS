@@ -472,6 +472,8 @@ SWIFT_CLASS("_TtC8TeadsSDK11OBImageInfo")
 @property (nonatomic, readonly) NSInteger width;
 @property (nonatomic, readonly) NSInteger height;
 @property (nonatomic, readonly, copy) NSURL * _Nullable url;
+- (nonnull instancetype)init SWIFT_UNAVAILABLE;
++ (nonnull instancetype)new SWIFT_UNAVAILABLE_MSG("-init is unavailable");
 @end
 
 @class NSDate;
@@ -481,7 +483,9 @@ SWIFT_CLASS("_TtC8TeadsSDK16OBRecommendation")
 @property (nonatomic, copy) NSString * _Nullable origUrl;
 @property (nonatomic, copy) NSString * _Nullable content;
 @property (nonatomic, copy) NSString * _Nullable source;
+@property (nonatomic, copy) NSString * _Nullable sourceDisplayName;
 @property (nonatomic, strong) OBImageInfo * _Nullable image;
+@property (nonatomic, strong) OBImageInfo * _Nullable logo;
 @property (nonatomic, copy) NSString * _Nullable position;
 @property (nonatomic, copy) NSString * _Nullable author;
 @property (nonatomic, copy) NSDate * _Nullable publishDate;
@@ -489,6 +493,9 @@ SWIFT_CLASS("_TtC8TeadsSDK16OBRecommendation")
 @property (nonatomic, strong) OBDisclosure * _Nullable disclosure;
 @property (nonatomic, copy) NSArray<NSString *> * _Nullable pixels;
 @property (nonatomic, copy) NSString * _Nullable reqId;
+/// Whether the backend served this rec as paid. Mirrors Android’s <code>isPaid()</code>: <code>ads_type</code> decides
+/// on OBNews recs, a positive <code>pc_id</code> everywhere else. The paid click host is kept as a fallback
+/// for recs built without those fields.
 @property (nonatomic, readonly) BOOL isPaidLink;
 @property (nonatomic, readonly) BOOL isRTB;
 @property (nonatomic, readonly) BOOL isVideo;
@@ -504,6 +511,9 @@ SWIFT_CLASS("_TtC8TeadsSDK24OBRecommendationResponse")
 @property (nonatomic, readonly, copy) NSDictionary<NSString *, id> * _Nonnull settings;
 @property (nonatomic, readonly, strong) OBViewabilityActions * _Nullable viewabilityActions;
 @property (nonatomic, readonly, copy) NSArray<OBRecommendation *> * _Nonnull recommendations;
+/// <code>documents.total_count</code> and <code>documents.count</code> as ODB sent them; 0 when missing or malformed.
+@property (nonatomic, readonly) NSInteger totalCount;
+@property (nonatomic, readonly) NSInteger count;
 @property (nonatomic, strong) OBError * _Nullable error;
 - (nonnull instancetype)init SWIFT_UNAVAILABLE;
 + (nonnull instancetype)new SWIFT_UNAVAILABLE_MSG("-init is unavailable");
@@ -866,6 +876,12 @@ SWIFT_CLASS("_TtC8TeadsSDK20TeadsAdPlacementFeed")
 /// bridge as <code>pbf</code>. Pass <code>0</code> if no floor price is required.
 ///
 - (nonnull instancetype)initWithArticleUrl:(NSURL * _Nonnull)articleUrl widgetId:(NSString * _Nonnull)widgetId installationKey:(NSString * _Nonnull)installationKey widgetIndex:(NSInteger)widgetIndex userId:(NSString * _Nullable)userId darkMode:(BOOL)darkMode extId:(NSString * _Nullable)extId extSecondaryId:(NSString * _Nullable)extSecondaryId obPubImp:(NSString * _Nullable)obPubImp floorPrice:(NSInteger)floorPrice delegate:(id <TeadsAdPlacementEventsDelegate> _Nullable)delegate;
+/// Creates a feed placement that requests the widget with the platform API.
+/// The widget is requested by <code>bundleUrl</code>, else <code>portalUrl</code>, else <code>contentUrl</code>, instead of <code>articleUrl</code>.
+/// A bundle or portal URL needs <code>lang</code>: without it the placement sends <code>.failed</code>.
+/// Use this initializer from Objective-C. Swift callers should use
+/// <code>TeadsAdPlacementFeedConfig/platformConfig</code> instead.
+- (nonnull instancetype)initWithArticleUrl:(NSURL * _Nonnull)articleUrl widgetId:(NSString * _Nonnull)widgetId installationKey:(NSString * _Nonnull)installationKey widgetIndex:(NSInteger)widgetIndex userId:(NSString * _Nullable)userId darkMode:(BOOL)darkMode extId:(NSString * _Nullable)extId extSecondaryId:(NSString * _Nullable)extSecondaryId obPubImp:(NSString * _Nullable)obPubImp bundleUrl:(NSString * _Nullable)bundleUrl portalUrl:(NSString * _Nullable)portalUrl contentUrl:(NSString * _Nullable)contentUrl lang:(NSString * _Nullable)lang psub:(NSString * _Nullable)psub delegate:(id <TeadsAdPlacementEventsDelegate> _Nullable)delegate;
 - (UIView * _Nonnull)getAdView SWIFT_WARN_UNUSED_RESULT;
 - (void)toggleDarkMode:(BOOL)darkMode;
 - (void)showExploreMoreOnExploreMoreDismissed:(void (^ _Nullable)(void))onExploreMoreDismissed;
@@ -878,6 +894,9 @@ SWIFT_CLASS("_TtC8TeadsSDK20TeadsAdPlacementFeed")
 @interface TeadsAdPlacementFeed (SWIFT_EXTENSION(TeadsSDK))
 - (void)didChangeHeight:(CGFloat)newHeight;
 - (void)widgetEvent:(NSString * _Nonnull)eventName additionalData:(NSDictionary<NSString *, id> * _Nonnull)additionalData;
+/// Only before fill: the gate drops it once fill or no-fill is known.
+/// Synchronous, like <code>widgetEvent</code>: WebKit calls it on main, and a queued hop could let a later fill win.
+- (void)didFailToLoad:(NSString * _Nonnull)reason details:(NSDictionary<NSString *, id> * _Nonnull)details;
 - (void)onRecClick:(NSURL * _Nonnull)url;
 - (void)onOrganicRecClick:(NSURL * _Nonnull)url;
 @end
@@ -1078,6 +1097,10 @@ SWIFT_PROTOCOL("_TtP8TeadsSDK30TeadsNativeAdPlacementDelegate_") SWIFT_DEPRECATE
 SWIFT_CLASS("_TtC8TeadsSDK31TeadsAdPlacementRecommendations")
 @interface TeadsAdPlacementRecommendations : NSObject
 - (nonnull instancetype)initWithArticleUrl:(NSURL * _Nonnull)articleUrl widgetId:(NSString * _Nonnull)widgetId widgetIndex:(NSInteger)widgetIndex externalID:(NSString * _Nullable)externalID delegate:(id <TeadsAdPlacementEventsDelegate> _Nullable)delegate;
+/// Convenience initializer with the secondary external ID, sent as <code>extid2</code>.
+- (nonnull instancetype)initWithArticleUrl:(NSURL * _Nonnull)articleUrl widgetId:(NSString * _Nonnull)widgetId widgetIndex:(NSInteger)widgetIndex externalID:(NSString * _Nullable)externalID externalSecondaryID:(NSString * _Nullable)externalSecondaryID delegate:(id <TeadsAdPlacementEventsDelegate> _Nullable)delegate;
+/// Convenience initializer for platform requests with external IDs, sent as <code>extid</code> and <code>extid2</code>.
+- (nonnull instancetype)initWithWidgetId:(NSString * _Nonnull)widgetId widgetIndex:(NSInteger)widgetIndex contentUrl:(NSString * _Nullable)contentUrl portalUrl:(NSString * _Nullable)portalUrl bundleUrl:(NSString * _Nullable)bundleUrl lang:(NSString * _Nullable)lang psub:(NSString * _Nullable)psub externalID:(NSString * _Nullable)externalID externalSecondaryID:(NSString * _Nullable)externalSecondaryID delegate:(id <TeadsAdPlacementEventsDelegate> _Nullable)delegate;
 /// Convenience initializer for platform requests
 - (nonnull instancetype)initWithWidgetId:(NSString * _Nonnull)widgetId widgetIndex:(NSInteger)widgetIndex contentUrl:(NSString * _Nullable)contentUrl portalUrl:(NSString * _Nullable)portalUrl bundleUrl:(NSString * _Nullable)bundleUrl lang:(NSString * _Nullable)lang psub:(NSString * _Nullable)psub delegate:(id <TeadsAdPlacementEventsDelegate> _Nullable)delegate;
 /// Opt-in click handler: presents a StoreKit overlay for app-install recs, falling back to

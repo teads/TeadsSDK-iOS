@@ -10,7 +10,7 @@
 		</data>
 		<key>ios-arm64/TeadsAppLovinAdapter.framework/Info.plist</key>
 		<data>
-		w9mgs7kuayAhBYzZdr+5NEd9/QQ=
+		ljl8Y/hRUGJKXXhBO4em/HyGwwc=
 		</data>
 		<key>ios-arm64/TeadsAppLovinAdapter.framework/Modules/TeadsAppLovinAdapter.swiftmodule/arm64-apple-ios.abi.json</key>
 		<data>
@@ -42,7 +42,7 @@
 		</data>
 		<key>ios-arm64_x86_64-simulator/TeadsAppLovinAdapter.framework/Info.plist</key>
 		<data>
-		NRhKJtDdmcQKiYaefUTkWlToTaE=
+		PaSr9LvNpqjD78ekmLIZJp22Bn4=
 		</data>
 		<key>ios-arm64_x86_64-simulator/TeadsAppLovinAdapter.framework/Modules/TeadsAppLovinAdapter.swiftmodule/arm64-apple-ios-simulator.abi.json</key>
 		<data>
@@ -98,7 +98,7 @@
 		<dict>
 			<key>hash2</key>
 			<data>
-			js8JguzY1nCHt84jYZ8MYr0eETuwCLyKbLoLDiHXbWU=
+			INZ8RHJ8MlsS5oFdMsLbtS2D/cNEESDrX2dn3xM8KFY=
 			</data>
 		</dict>
 		<key>ios-arm64/TeadsAppLovinAdapter.framework/Modules/TeadsAppLovinAdapter.swiftmodule/arm64-apple-ios.abi.json</key>
@@ -154,7 +154,7 @@
 		<dict>
 			<key>hash2</key>
 			<data>
-			+AHqXIH9nO24yfwhyl/NswYvsGm1AOmKPRjGJ15uFi4=
+			YYbg9zqe0hToMd1xdj2TG9oGmUgTjgnN+I+LzWh2t08=
 			</data>
 		</dict>
 		<key>ios-arm64_x86_64-simulator/TeadsAppLovinAdapter.framework/Modules/TeadsAppLovinAdapter.swiftmodule/arm64-apple-ios-simulator.abi.json</key>

@@ -10,7 +10,7 @@
 		</data>
 		<key>ios-arm64/TeadsPBMPluginRenderer.framework/Info.plist</key>
 		<data>
-		K3rvgnz7nmJ4vVQ+Gd0AiulKthM=
+		eN0tRTc2+LDqZg9smjcVAs7JXj4=
 		</data>
 		<key>ios-arm64/TeadsPBMPluginRenderer.framework/Modules/TeadsPBMPluginRenderer.swiftmodule/arm64-apple-ios.abi.json</key>
 		<data>
@@ -42,7 +42,7 @@
 		</data>
 		<key>ios-arm64_x86_64-simulator/TeadsPBMPluginRenderer.framework/Info.plist</key>
 		<data>
-		6LmKN9LoYwRBHps+OrUn50jTOkw=
+		FQgSlgGUzj+mEJc13x04F7mcZfQ=
 		</data>
 		<key>ios-arm64_x86_64-simulator/TeadsPBMPluginRenderer.framework/Modules/TeadsPBMPluginRenderer.swiftmodule/arm64-apple-ios-simulator.abi.json</key>
 		<data>
@@ -98,7 +98,7 @@
 		<dict>
 			<key>hash2</key>
 			<data>
-			Yv2rHdrf6WpAa9ckWmLqejpwVDV3kM6OT2U2tm9TUNg=
+			zDzYXNPPrCmkQf/252ilN2BqqrxbxXWLb9fTAWprFJ0=
 			</data>
 		</dict>
 		<key>ios-arm64/TeadsPBMPluginRenderer.framework/Modules/TeadsPBMPluginRenderer.swiftmodule/arm64-apple-ios.abi.json</key>
@@ -154,7 +154,7 @@
 		<dict>
 			<key>hash2</key>
 			<data>
-			C3IPxUt6vsAh/l0pwqPyE7/XAhaVU53U4TCRBGf+1Gk=
+			7QqAV2lPL99Ej56NNySso6HZ40j2yuYKrPcl+umtLSo=
 			</data>
 		</dict>
 		<key>ios-arm64_x86_64-simulator/TeadsPBMPluginRenderer.framework/Modules/TeadsPBMPluginRenderer.swiftmodule/arm64-apple-ios-simulator.abi.json</key>
