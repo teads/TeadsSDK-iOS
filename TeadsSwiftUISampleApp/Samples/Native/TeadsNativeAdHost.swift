@@ -15,8 +15,7 @@ struct TeadsNativeAdHost: UIViewRepresentable {
     func makeCoordinator() -> Coordinator { Coordinator() }
 
     func makeUIView(context: Context) -> UIView {
-        let adView = TeadsNativeAdView()
-        adView.translatesAutoresizingMaskIntoConstraints = false
+        let adView = makeAdView()
 
         let config = TeadsAdPlacementMediaConfig(
             pid: pid,
@@ -32,6 +31,60 @@ struct TeadsNativeAdHost: UIViewRepresentable {
     }
 
     func updateUIView(_: UIView, context _: Context) {}
+
+    /// The SDK fills only the subviews assigned to the outlets of `TeadsNativeAdView`,
+    /// so build your layout and assign each element you want to show.
+    private func makeAdView() -> TeadsNativeAdView {
+        let adView = TeadsNativeAdView()
+
+        let mediaView = TeadsMediaView(frame: .zero)
+
+        let iconImageView = UIImageView()
+        iconImageView.contentMode = .scaleAspectFit
+
+        let titleLabel = UILabel()
+        titleLabel.font = .systemFont(ofSize: 14, weight: .semibold)
+
+        let contentLabel = UILabel()
+        contentLabel.font = .systemFont(ofSize: 12)
+        contentLabel.numberOfLines = 2
+
+        let callToActionButton = UIButton(type: .system)
+        callToActionButton.titleLabel?.font = .systemFont(ofSize: 14, weight: .semibold)
+        callToActionButton.setContentHuggingPriority(.required, for: .horizontal)
+        callToActionButton.setContentCompressionResistancePriority(.required, for: .horizontal)
+
+        let labels = UIStackView(arrangedSubviews: [titleLabel, contentLabel])
+        labels.axis = .vertical
+        labels.spacing = 4
+
+        let details = UIStackView(arrangedSubviews: [iconImageView, labels, callToActionButton])
+        details.alignment = .center
+        details.spacing = 8
+
+        let stack = UIStackView(arrangedSubviews: [mediaView, details])
+        stack.axis = .vertical
+        stack.spacing = 8
+        stack.translatesAutoresizingMaskIntoConstraints = false
+        adView.addSubview(stack)
+
+        NSLayoutConstraint.activate([
+            stack.topAnchor.constraint(equalTo: adView.topAnchor),
+            stack.leadingAnchor.constraint(equalTo: adView.leadingAnchor),
+            stack.trailingAnchor.constraint(equalTo: adView.trailingAnchor),
+            stack.bottomAnchor.constraint(equalTo: adView.bottomAnchor),
+            details.heightAnchor.constraint(equalToConstant: 60),
+            iconImageView.widthAnchor.constraint(equalToConstant: 48),
+            iconImageView.heightAnchor.constraint(equalToConstant: 48),
+        ])
+
+        adView.mediaView = mediaView
+        adView.iconImageView = iconImageView
+        adView.titleLabel = titleLabel
+        adView.contentLabel = contentLabel
+        adView.callToActionButton = callToActionButton
+        return adView
+    }
 
     final class Coordinator: NSObject, TeadsAdPlacementEventsDelegate {
         var placement: TeadsAdPlacementMediaNative?

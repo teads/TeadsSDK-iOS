@@ -114,6 +114,7 @@ extension UIViewController {
 final class RecommendationCardView: UIView {
     private let onTap: () -> Void
     private let recommendation: OBRecommendation
+    private var isViewabilityConfigured = false
 
     init(recommendation: OBRecommendation, onTap: @escaping () -> Void) {
         self.recommendation = recommendation
@@ -130,8 +131,10 @@ final class RecommendationCardView: UIView {
         layer.borderWidth = 1
         layer.borderColor = UIColor.systemGray5.cgColor
 
-        let thumbnail = UIView()
+        let thumbnail = UIImageView()
         thumbnail.backgroundColor = .systemGray4
+        thumbnail.contentMode = .scaleAspectFill
+        thumbnail.clipsToBounds = true
         thumbnail.layer.cornerRadius = 8
         thumbnail.translatesAutoresizingMaskIntoConstraints = false
         thumbnail.widthAnchor.constraint(equalToConstant: 80).isActive = true
@@ -167,10 +170,66 @@ final class RecommendationCardView: UIView {
         ])
 
         addGestureRecognizer(UITapGestureRecognizer(target: self, action: #selector(tapped)))
+
+        loadImage(from: recommendation.image?.url) { [weak thumbnail] image in
+            thumbnail?.image = image
+        }
+        if recommendation.shouldDisplayDisclosureIcon() {
+            addDisclosureButton(over: thumbnail)
+        }
+    }
+
+    /// Paid recommendations must show a clickable disclosure icon over the thumbnail.
+    private func addDisclosureButton(over thumbnail: UIView) {
+        let button = UIButton(type: .custom)
+        button.accessibilityLabel = "Ad information"
+        button.imageView?.contentMode = .scaleAspectFit
+        button.addTarget(self, action: #selector(disclosureTapped), for: .touchUpInside)
+        button.translatesAutoresizingMaskIntoConstraints = false
+        addSubview(button)
+        NSLayoutConstraint.activate([
+            button.topAnchor.constraint(equalTo: thumbnail.topAnchor),
+            button.trailingAnchor.constraint(equalTo: thumbnail.trailingAnchor),
+            button.widthAnchor.constraint(equalToConstant: 30),
+            button.heightAnchor.constraint(equalToConstant: 30),
+        ])
+        loadImage(from: recommendation.disclosure?.imageUrl.flatMap(URL.init(string:))) { [weak button] image in
+            button?.setImage(image, for: .normal)
+        }
+    }
+
+    private func loadImage(from url: URL?, completion: @escaping (UIImage) -> Void) {
+        guard let url else { return }
+        URLSession.shared.dataTask(with: url) { data, _, _ in
+            guard let data, let image = UIImage(data: data) else { return }
+            DispatchQueue.main.async { completion(image) }
+        }.resume()
+    }
+
+    override func layoutSubviews() {
+        super.layoutSubviews()
+        configureViewability()
+    }
+
+    override func didMoveToWindow() {
+        super.didMoveToWindow()
+        configureViewability()
+    }
+
+    /// Required for accurate impression reporting. Call it once the view is on screen with its final size.
+    private func configureViewability() {
+        guard !isViewabilityConfigured, window != nil, !bounds.isEmpty else { return }
+        isViewabilityConfigured = true
+        TeadsAdPlacementRecommendations.configureViewabilityPerListing(for: self, withRec: recommendation)
     }
 
     @objc private func tapped() {
         onTap()
+    }
+
+    @objc private func disclosureTapped() {
+        guard let url = recommendation.disclosure?.clickUrl.flatMap(URL.init(string:)) else { return }
+        UIApplication.shared.open(url)
     }
 }
 
