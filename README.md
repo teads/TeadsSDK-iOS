@@ -37,7 +37,7 @@ Both sample apps use **Swift Package Manager** — no `pod install` step is need
 
 1. Clone this repository.
 2. Open `TeadsSampleApp.xcodeproj` and let Xcode resolve the packages (`File` → `Packages` → `Resolve Package Versions` if it does not start automatically).
-3. Select the **`TeadsSampleApp`** scheme and run.
+3. Select the **`TeadsSampleApp`** scheme and run on iOS 15 or later.
 
 There is no Xcode workspace: each sample app is a standalone project that you open directly.
 
@@ -73,7 +73,10 @@ The SwiftUI sample mirrors the UIKit `TeadsSampleApp` parity matrix and uses the
 | InRead       | AdMob, AppLovin, SAS      | `ScrollView`, `List`, `WKWebView` (where the provider supports the integration)       |
 | Native       | Direct                    | `List`, `LazyVStack`, tag-based `List`                                                 |
 | Native       | AdMob, AppLovin, SAS      | `List`                                                                                |
-| Interstitial | AdMob                     | Article paywall + interstitial presentation                                            |
+| Feed         | Direct                    | `ScrollView`, `List`                                                                  |
+| Recommendations | Direct                 | `ScrollView`, `List`                                                                  |
+| Anchored Banner | Direct, AdMob          | `ScrollView`, `List`                                                                  |
+| Interstitial | Direct, AdMob             | Article paywall + interstitial presentation                                            |
 | Showcase     | Direct                    | Media (video) + Feed (content recommendations) in a single article                     |
 
 The root catalogue (`RootCatalogView`) mirrors the UIKit `RootController` selection flow: Format → Provider → Creative → Integration, plus a Validation Mode toggle and a custom-PID alert.
@@ -108,12 +111,12 @@ Mediation (AdMob, AppLovin, SAS), Native ads (any provider, including Teads Dire
 
 ### Cocoapods
 
-CocoaPods remains a supported distribution channel: the podspecs at the root of this repository (`TeadsSDK.podspec` and the adapter ones) are the ones published to the trunk. Only the sample apps of this repository switched to Swift Package Manager.
+CocoaPods Trunk stopped accepting new versions on December 2, 2026, so Teads SDK 6.3.0 and later are not published there. Install them from this repository instead, pinned to a [release tag](https://github.com/teads/TeadsSDK-iOS/releases).
 
 To install the TeadsSDK just put this on your podfile, if you've never used cocoapods before please check the [offical documentation](https://guides.cocoapods.org/using/using-cocoapods.html).
 
 ```ruby
-pod 'TeadsSDK', '~> 6.0.5'
+pod 'TeadsSDK', :git => 'https://github.com/teads/TeadsSDK-iOS.git', :tag => '6.3.1'
 ```
 
 On your terminal, go to the directory containing your project's `.xcodeproj` file and your Podfile and run `pod install` command. This will install Teads SDK along with our needed dependencies.
@@ -121,6 +124,8 @@ On your terminal, go to the directory containing your project's `.xcodeproj` fil
 ```console
 pod install --repo-update
 ```
+
+To upgrade, change the tag: version ranges such as `~> 6.3` do not work with `:git`. Mediation adapters are installed the same way, with `TeadsSDK` listed next to them at the same tag.
 
 Before installing Teads adapter, you need to implement [Google Mobile Ads](https://developers.google.com/admob/ios/quick-start) in your application.
 
@@ -154,7 +159,7 @@ dependencies: [
   name: "MyTargetName",
   dependencies: [
     // The product(s) you want (e.g. TeadsSDK).
-    .product(name: "TeadsSDK", package: "Teads"),
+    .product(name: "TeadsSDK", package: "TeadsSDK-iOS"),
   ]
 ),
 ```
