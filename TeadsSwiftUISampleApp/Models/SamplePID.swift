@@ -61,8 +61,8 @@ enum SamplePID {
     static let recommendationsWidgetId = "SDK_1"
     static let bannerWidgetId = "MB_10"
 
-    static let interstitialDirectArticleURL = URL(string: "https://example.com/article")!
-    static let interstitialDirectWidgetId = "INT_MW_1"
+    static let interstitialDirectArticleURL = URL(string: "https://mobile-demo.outbrain.com/")!
+    static let interstitialDirectWidgetId = "INT_APP_1"
 
     // MARK: AdMob (banner)
 

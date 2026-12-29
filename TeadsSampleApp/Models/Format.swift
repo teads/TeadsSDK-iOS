@@ -215,8 +215,8 @@ enum PID {
     static let recommendationsWidgetId = "SDK_1"
     static let bannerWidgetId = "MB_10"
 
-    static let interstitialDirectArticleUrl = "https://example.com/article"
-    static let interstitialDirectWidgetId = "INT_MW_1"
+    static let interstitialDirectArticleUrl = "https://mobile-demo.outbrain.com/"
+    static let interstitialDirectWidgetId = "INT_APP_1"
 
     static let admobBanner = "ca-app-pub-3068786746829754/5448863490"
 }
